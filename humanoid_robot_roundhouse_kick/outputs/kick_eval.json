@@ -1,0 +1,23 @@
+{
+ "nominal_success": true,
+ "seconds_upright_after_impact": 4.829999923706055,
+ "max_external_support_force": 0.0,
+ "impact_time_s": 1.1699999570846558,
+ "impact_height_m": 0.8098899722099304,
+ "impact_speed_m_s": 6.6084136962890625,
+ "impact_sweep_speed_m_s": 5.768877029418945,
+ "peak_force_10ms_avg_N": 878.4517178850275,
+ "impulse_N_s": 33.79443306259168,
+ "bag_swing_deg": 17.179840087890625,
+ "min_leg_clearance_m": 0.3014620542526245,
+ "min_other_body_to_bag_m": 0.10250246524810791,
+ "body_rotation_deg": 75.63320922851562,
+ "max_joint_speed_fraction": 0.8412925601005554,
+ "max_past_joint_stop_rad": 0.008689820766448975,
+ "max_torque_fraction": 0.5764687657356262,
+ "success_repeat_no_noise": 1.0,
+ "success_1cm_1deg": 1.0,
+ "success_1cm_1deg_and_15N_push": 0.958984375,
+ "success_half_timestep": 1.0,
+ "success_half_timestep_1cm": 1.0
+}
