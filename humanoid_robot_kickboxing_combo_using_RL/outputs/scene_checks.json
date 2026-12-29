@@ -1,0 +1,142 @@
+{
+ "timestep_5ms": {
+  "hold": {
+   "finite": true,
+   "max_tilt_deg": 0.475993364401309,
+   "pelvis_z": 0.6947327256202698,
+   "drift_m": 0.0031419754959642887,
+   "end_max_joint_speed": 0.0010981508530676365,
+   "max_sag_rad": 0.0960456132888794,
+   "max_sag_joint": "left_shoulder_pitch_joint",
+   "max_torque_fraction": 0.2605149447917938,
+   "bag_force_N": 0.0
+  },
+  "strikes": {
+   "left_fist": {
+    "starts_clear": true,
+    "first_contact": "left_fist",
+    "peak_force_N": 1106.8406982421875,
+    "impulse_Ns": 22.432298868894577,
+    "bag_tilt_at_0.4s_deg": 6.774681091308594,
+    "impulse_vs_bag_momentum": 0.9837643531201963
+   },
+   "right_fist": {
+    "starts_clear": true,
+    "first_contact": "right_fist",
+    "peak_force_N": 1097.8524169921875,
+    "impulse_Ns": 22.334108591079712,
+    "bag_tilt_at_0.4s_deg": 6.764657020568848,
+    "impulse_vs_bag_momentum": 0.9838223999220176
+   },
+   "left_shin": {
+    "starts_clear": true,
+    "first_contact": "left_shin",
+    "peak_force_N": 1456.301513671875,
+    "impulse_Ns": 11.520602464675903,
+    "bag_tilt_at_0.4s_deg": 4.960330486297607,
+    "impulse_vs_bag_momentum": 0.9926969095483937
+   },
+   "right_shin": {
+    "starts_clear": true,
+    "first_contact": "right_shin",
+    "peak_force_N": 1456.430908203125,
+    "impulse_Ns": 11.523240461945534,
+    "bag_tilt_at_0.4s_deg": 4.961436748504639,
+    "impulse_vs_bag_momentum": 0.9926990498246853
+   },
+   "left_instep": {
+    "starts_clear": true,
+    "first_contact": "left_instep",
+    "peak_force_N": 368.8631286621094,
+    "impulse_Ns": 6.371417999267578,
+    "bag_tilt_at_0.4s_deg": 3.239302396774292,
+    "impulse_vs_bag_momentum": 1.059759660212445
+   },
+   "right_instep": {
+    "starts_clear": true,
+    "first_contact": "right_instep",
+    "peak_force_N": 369.123779296875,
+    "impulse_Ns": 6.385269045829773,
+    "bag_tilt_at_0.4s_deg": 3.246546983718872,
+    "impulse_vs_bag_momentum": 1.0596193328571748
+   }
+  },
+  "bag": {
+   "period_s": 2.266517400741577,
+   "expected_period_s": 2.264978946549662,
+   "swing_after_10s_deg": 1.7562426328659058,
+   "swing_after_20s_deg": 0.38589152693748474,
+   "expected_after_10s_deg": 1.7747986437191572
+  }
+ },
+ "timestep_2.5ms": {
+  "hold": {
+   "finite": true,
+   "max_tilt_deg": 0.4496179498601948,
+   "pelvis_z": 0.6947128176689148,
+   "drift_m": 0.003338882466778159,
+   "end_max_joint_speed": 0.00046482397010549903,
+   "max_sag_rad": 0.09606790542602539,
+   "max_sag_joint": "left_shoulder_pitch_joint",
+   "max_torque_fraction": 0.2575688660144806,
+   "bag_force_N": 0.0
+  },
+  "strikes": {
+   "left_fist": {
+    "starts_clear": true,
+    "first_contact": "left_fist",
+    "peak_force_N": 1106.891845703125,
+    "impulse_Ns": 22.470981389284134,
+    "bag_tilt_at_0.4s_deg": 6.784806251525879,
+    "impulse_vs_bag_momentum": 0.9841393122427408
+   },
+   "right_fist": {
+    "starts_clear": true,
+    "first_contact": "right_fist",
+    "peak_force_N": 1097.9029541015625,
+    "impulse_Ns": 22.367283314466476,
+    "bag_tilt_at_0.4s_deg": 6.773928165435791,
+    "impulse_vs_bag_momentum": 0.9841904002930753
+   },
+   "left_shin": {
+    "starts_clear": true,
+    "first_contact": "left_shin",
+    "peak_force_N": 1456.445068359375,
+    "impulse_Ns": 12.324731469154358,
+    "bag_tilt_at_0.4s_deg": 5.260900497436523,
+    "impulse_vs_bag_momentum": 0.9979187462771988
+   },
+   "right_shin": {
+    "starts_clear": true,
+    "first_contact": "right_shin",
+    "peak_force_N": 1456.5748291015625,
+    "impulse_Ns": 12.327615320682526,
+    "bag_tilt_at_0.4s_deg": 5.262166500091553,
+    "impulse_vs_bag_momentum": 0.99791683928844
+   },
+   "left_instep": {
+    "starts_clear": true,
+    "first_contact": "left_instep",
+    "peak_force_N": 349.47991943359375,
+    "impulse_Ns": 6.180844008922577,
+    "bag_tilt_at_0.4s_deg": 3.153059959411621,
+    "impulse_vs_bag_momentum": 1.0613214450753765
+   },
+   "right_instep": {
+    "starts_clear": true,
+    "first_contact": "right_instep",
+    "peak_force_N": 349.72015380859375,
+    "impulse_Ns": 6.185417503118515,
+    "bag_tilt_at_0.4s_deg": 3.156038761138916,
+    "impulse_vs_bag_momentum": 1.0612437354710427
+   }
+  },
+  "bag": {
+   "period_s": 2.266058921813965,
+   "expected_period_s": 2.264978946549662,
+   "swing_after_10s_deg": 1.7556746006011963,
+   "swing_after_20s_deg": 0.38568487763404846,
+   "expected_after_10s_deg": 1.7747986437191572
+  }
+ }
+}

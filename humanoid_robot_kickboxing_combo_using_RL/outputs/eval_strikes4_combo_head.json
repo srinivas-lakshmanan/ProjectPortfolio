@@ -1,0 +1,85 @@
+{
+ "checkpoint": "model_699.pt",
+ "task": "combo_head",
+ "worlds": 1000,
+ "no_policy": {
+  "success": 0.0,
+  "all_landed": 0.0,
+  "standing_3s_later": 0.0,
+  "median_fall_time_s": 1.58,
+  "strikes": {
+   "jab": {
+    "clean": 0.0,
+    "touched": 0.272,
+    "median_hit_speed": null,
+    "median_hit_height": null,
+    "median_top_speed": null,
+    "median_peak_force": null
+   },
+   "cross": {
+    "clean": 0.001,
+    "touched": 0.001,
+    "median_hit_speed": 1.31,
+    "median_hit_height": 1.039,
+    "median_top_speed": 0.373,
+    "median_peak_force": 644.178
+   },
+   "switch_kick": {
+    "clean": 0.0,
+    "touched": 0.0,
+    "median_hit_speed": null,
+    "median_hit_height": null,
+    "median_top_speed": null,
+    "median_peak_force": null
+   },
+   "rear_kick_head": {
+    "clean": 0.0,
+    "touched": 0.0,
+    "median_hit_speed": null,
+    "median_hit_height": null,
+    "median_top_speed": null,
+    "median_peak_force": null
+   }
+  }
+ },
+ "policy": {
+  "success": 0.295,
+  "all_landed": 0.295,
+  "standing_3s_later": 1.0,
+  "median_fall_time_s": null,
+  "strikes": {
+   "jab": {
+    "clean": 1.0,
+    "touched": 1.0,
+    "median_hit_speed": 5.438,
+    "median_hit_height": 1.122,
+    "median_top_speed": 0.513,
+    "median_peak_force": 1099.494
+   },
+   "cross": {
+    "clean": 1.0,
+    "touched": 1.0,
+    "median_hit_speed": 6.403,
+    "median_hit_height": 1.08,
+    "median_top_speed": 0.553,
+    "median_peak_force": 1894.003
+   },
+   "switch_kick": {
+    "clean": 0.857,
+    "touched": 1.0,
+    "median_hit_speed": 7.745,
+    "median_hit_height": 0.798,
+    "median_top_speed": 0.763,
+    "median_peak_force": 2925.579
+   },
+   "rear_kick_head": {
+    "clean": 0.295,
+    "touched": 1.0,
+    "median_hit_speed": 7.616,
+    "median_hit_height": 1.119,
+    "median_top_speed": 0.65,
+    "median_peak_force": 2100.519
+   }
+  }
+ }
+}

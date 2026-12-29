@@ -1,0 +1,23 @@
+{
+ "checkpoint": "model_399.pt",
+ "task": "jab",
+ "worlds": 1000,
+ "no_policy": {
+  "success": 0.0,
+  "landed": 0.0,
+  "fell": 0.861,
+  "touched_bag": 0.272,
+  "median_speed_into_bag_m_s": null,
+  "median_height_m": null,
+  "median_peak_force_N": null
+ },
+ "policy": {
+  "success": 1.0,
+  "landed": 1.0,
+  "fell": 0.0,
+  "touched_bag": 1.0,
+  "median_speed_into_bag_m_s": 4.461,
+  "median_height_m": 1.122,
+  "median_peak_force_N": 853.195
+ }
+}

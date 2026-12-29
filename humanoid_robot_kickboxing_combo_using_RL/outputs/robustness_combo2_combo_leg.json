@@ -1,0 +1,487 @@
+{
+ "run": "combo2",
+ "task": "combo_leg",
+ "trials_each": 60,
+ "trials_mixed": 1500,
+ "mixed_ranges": {
+  "friction": [
+   0.5,
+   1.1
+  ],
+  "robot_mass": [
+   0.9,
+   1.1
+  ],
+  "bag_mass": [
+   0.7,
+   1.5
+  ],
+  "motor": [
+   0.85,
+   1.1
+  ],
+  "bag_x": [
+   -0.05,
+   0.05
+  ],
+  "bag_y": [
+   -0.05,
+   0.05
+  ],
+  "push": [
+   0.0,
+   0.5
+  ]
+ },
+ "mixed": {
+  "success": 0.909,
+  "standing": 0.997,
+  "strikes": {
+   "jab": 0.984,
+   "cross": 1.0,
+   "switch_kick": 0.977,
+   "rear_kick_leg": 0.939
+  }
+ },
+ "friction": {
+  "0.3": {
+   "success": 0.95,
+   "standing": 0.967,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 0.95
+   }
+  },
+  "0.4": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.5": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.6": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.8": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "1.1": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  }
+ },
+ "robot_mass": {
+  "0.8": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.9": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "1.0": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "1.1": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "1.2": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  }
+ },
+ "bag_mass": {
+  "0.5": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.7": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "1.0": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "1.5": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "2.0": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  }
+ },
+ "motor": {
+  "0.7": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.8": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.9": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "1.0": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "1.1": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  }
+ },
+ "bag_x": {
+  "-0.1": {
+   "success": 0.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 0.0,
+    "rear_kick_leg": 0.0
+   }
+  },
+  "-0.05": {
+   "success": 0.833,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 0.833
+   }
+  },
+  "-0.025": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.0": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.025": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.05": {
+   "success": 0.933,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 0.933,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.1": {
+   "success": 0.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 0.0,
+    "cross": 0.35,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  }
+ },
+ "bag_y": {
+  "-0.1": {
+   "success": 0.983,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 0.983,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 0.983
+   }
+  },
+  "-0.05": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "-0.025": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.0": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.025": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.05": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.1": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  }
+ },
+ "push": {
+  "0.0": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.3": {
+   "success": 1.0,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 1.0,
+    "rear_kick_leg": 1.0
+   }
+  },
+  "0.6": {
+   "success": 0.817,
+   "standing": 1.0,
+   "strikes": {
+    "jab": 1.0,
+    "cross": 1.0,
+    "switch_kick": 0.917,
+    "rear_kick_leg": 0.867
+   }
+  },
+  "0.9": {
+   "success": 0.433,
+   "standing": 0.767,
+   "strikes": {
+    "jab": 0.95,
+    "cross": 0.917,
+    "switch_kick": 0.833,
+    "rear_kick_leg": 0.583
+   }
+  }
+ },
+ "mixed_thirds": {
+  "friction": [
+   0.908,
+   0.916,
+   0.902
+  ],
+  "robot_mass": [
+   0.898,
+   0.904,
+   0.924
+  ],
+  "bag_mass": [
+   0.902,
+   0.91,
+   0.914
+  ],
+  "motor": [
+   0.92,
+   0.908,
+   0.898
+  ],
+  "bag_x": [
+   0.79,
+   0.984,
+   0.952
+  ],
+  "bag_y": [
+   0.9,
+   0.916,
+   0.91
+  ],
+  "push": [
+   0.954,
+   0.912,
+   0.86
+  ]
+ }
+}

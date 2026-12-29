@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 790" width="1220" height="790" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Architecture: USD files and key poses feed a Newton simulation; a neural network corrects the reference motion 50 times a second; PPO trains it; saved policies are tested and filmed.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4511a"/></marker></defs>
+<rect width="1220" height="790" fill="#fff"/>
+<rect x="20" y="20" width="1180" height="150" rx="10" fill="#f6f7f9"/><text x="36" y="44" font-size="14" font-weight="600" fill="#555">1. Build the scene and the motions</text>
+<rect x="20" y="190" width="1180" height="400" rx="10" fill="#f6f7f9"/><text x="36" y="214" font-size="14" font-weight="600" fill="#555">2. Control loop, 50 times a second (4,096 parallel worlds in training)</text>
+<rect x="20" y="610" width="1180" height="160" rx="10" fill="#f6f7f9"/><text x="36" y="634" font-size="14" font-weight="600" fill="#555">3. Use the trained policy</text>
+<rect x="40" y="56" width="240" height="98" rx="8" fill="#fff" stroke="#9aa3af" stroke-width="1.5"/>
+<text x="54" y="81" font-size="16" font-weight="600" fill="#191919">USD files</text>
+<text x="54" y="102" font-size="13" fill="#444">Unitree G1 robot, heavy bag</text>
+<text x="54" y="143" font-size="12" fill="#666" font-family="Consolas, monospace">G1_23dof/, heavy_bag.usd</text>
+<rect x="340" y="56" width="240" height="98" rx="8" fill="#fff" stroke="#9aa3af" stroke-width="1.5"/>
+<text x="354" y="81" font-size="16" font-weight="600" fill="#191919">Physics setup</text>
+<text x="354" y="102" font-size="13" fill="#444">Motors, colliders, bag swing</text>
+<text x="354" y="143" font-size="12" fill="#666" font-family="Consolas, monospace">robot.py, bag.py</text>
+<rect x="640" y="56" width="240" height="98" rx="8" fill="#fff" stroke="#9aa3af" stroke-width="1.5"/>
+<text x="654" y="81" font-size="16" font-weight="600" fill="#191919">Key poses</text>
+<text x="654" y="102" font-size="13" fill="#444">Hand-made, for five strikes</text>
+<text x="654" y="143" font-size="12" fill="#666" font-family="Consolas, monospace">motions.py</text>
+<rect x="940" y="56" width="240" height="98" rx="8" fill="#fff" stroke="#9aa3af" stroke-width="1.5"/>
+<text x="954" y="81" font-size="16" font-weight="600" fill="#191919">Inverse kinematics</text>
+<text x="954" y="102" font-size="13" fill="#444">Turns poses into smooth motion</text>
+<text x="954" y="143" font-size="12" fill="#666" font-family="Consolas, monospace">ik.py</text>
+<rect x="40" y="250" width="240" height="112" rx="8" fill="#e9f7f1" stroke="#2f9e78" stroke-width="1.5"/>
+<text x="54" y="275" font-size="16" font-weight="600" fill="#191919">Newton simulation</text>
+<text x="54" y="296" font-size="13" fill="#444">MuJoCo solver on the GPU,</text>
+<text x="54" y="314" font-size="13" fill="#444">200 physics steps a second</text>
+<text x="54" y="351" font-size="12" fill="#666" font-family="Consolas, monospace">sim.py</text>
+<rect x="340" y="250" width="240" height="112" rx="8" fill="#fff" stroke="#9aa3af" stroke-width="1.5"/>
+<text x="354" y="275" font-size="16" font-weight="600" fill="#191919">Observations</text>
+<text x="354" y="296" font-size="13" fill="#444">168 numbers: robot, bag,</text>
+<text x="354" y="314" font-size="13" fill="#444">next pose, current strike</text>
+<text x="354" y="351" font-size="12" fill="#666" font-family="Consolas, monospace">env.py</text>
+<rect x="640" y="250" width="240" height="112" rx="8" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="654" y="275" font-size="16" font-weight="600" fill="#191919">Policy (actor)</text>
+<text x="654" y="296" font-size="13" fill="#444">Neural network, layers of</text>
+<text x="654" y="314" font-size="13" fill="#444">512, 256 and 128 units</text>
+<text x="654" y="351" font-size="12" fill="#666" font-family="Consolas, monospace">policy.py</text>
+<rect x="940" y="430" width="240" height="112" rx="8" fill="#fff" stroke="#9aa3af" stroke-width="1.5"/>
+<text x="954" y="455" font-size="16" font-weight="600" fill="#191919">Reference motion</text>
+<text x="954" y="476" font-size="13" fill="#444">One strike, or four in a row</text>
+<text x="954" y="494" font-size="13" fill="#444">for a combo</text>
+<text x="954" y="531" font-size="12" fill="#666" font-family="Consolas, monospace">env.py</text>
+<rect x="640" y="430" width="240" height="112" rx="8" fill="#fff" stroke="#9aa3af" stroke-width="1.5"/>
+<text x="654" y="455" font-size="16" font-weight="600" fill="#191919">Joint targets</text>
+<text x="654" y="476" font-size="13" fill="#444">Reference pose + correction,</text>
+<text x="654" y="494" font-size="13" fill="#444">for 23 joints</text>
+<text x="654" y="531" font-size="12" fill="#666" font-family="Consolas, monospace">env.py</text>
+<rect x="340" y="430" width="240" height="112" rx="8" fill="#fdf0e8" stroke="#c4511a" stroke-width="1.5"/>
+<text x="354" y="455" font-size="16" font-weight="600" fill="#191919">Rewards and PPO</text>
+<text x="354" y="476" font-size="13" fill="#444">Scores each step, improves</text>
+<text x="354" y="494" font-size="13" fill="#444">the policy; training only</text>
+<text x="354" y="531" font-size="12" fill="#666" font-family="Consolas, monospace">env.py, train.py</text>
+<rect x="340" y="646" width="240" height="106" rx="8" fill="#fff" stroke="#9aa3af" stroke-width="1.5"/>
+<text x="354" y="671" font-size="16" font-weight="600" fill="#191919">Saved policies</text>
+<text x="354" y="692" font-size="13" fill="#444">Final one: runs/robust</text>
+<text x="354" y="741" font-size="12" fill="#666" font-family="Consolas, monospace">runs/</text>
+<rect x="40" y="646" width="240" height="106" rx="8" fill="#fff" stroke="#9aa3af" stroke-width="1.5"/>
+<text x="54" y="671" font-size="16" font-weight="600" fill="#191919">Watch</text>
+<text x="54" y="692" font-size="13" fill="#444">Live viewer, GIFs, final video</text>
+<text x="54" y="741" font-size="12" fill="#666" font-family="Consolas, monospace">play.py, video.py</text>
+<rect x="640" y="646" width="240" height="106" rx="8" fill="#fff" stroke="#9aa3af" stroke-width="1.5"/>
+<text x="654" y="671" font-size="16" font-weight="600" fill="#191919">Measure</text>
+<text x="654" y="692" font-size="13" fill="#444">Success rate, changed conditions</text>
+<text x="654" y="741" font-size="12" fill="#666" font-family="Consolas, monospace">evaluate.py, robustness.py</text>
+<rect x="940" y="646" width="240" height="106" rx="8" fill="#fff" stroke="#9aa3af" stroke-width="1.5"/>
+<text x="954" y="671" font-size="16" font-weight="600" fill="#191919">Charts</text>
+<text x="954" y="692" font-size="13" fill="#444">Before and after comparison</text>
+<text x="954" y="741" font-size="12" fill="#666" font-family="Consolas, monospace">plots.py</text>
+<path d="M280 105H338" fill="none" stroke="#555" stroke-width="2"  marker-end="url(#a)"/>
+<path d="M880 105H938" fill="none" stroke="#555" stroke-width="2"  marker-end="url(#a)"/>
+<path d="M550 154V230H160V248" fill="none" stroke="#555" stroke-width="2"  marker-end="url(#a)"/>
+<path d="M1060 154V428" fill="none" stroke="#555" stroke-width="2"  marker-end="url(#a)"/>
+<path d="M280 306H338" fill="none" stroke="#555" stroke-width="2"  marker-end="url(#a)"/>
+<path d="M580 290H638" fill="none" stroke="#555" stroke-width="2"  marker-end="url(#a)"/>
+<path d="M760 362V428" fill="none" stroke="#555" stroke-width="2"  marker-end="url(#a)"/>
+<path d="M938 486H882" fill="none" stroke="#555" stroke-width="2"  marker-end="url(#a)"/>
+<text x="770" y="400" font-size="12.5" fill="#444" text-anchor="start">23 corrections</text>
+<path d="M760 542V568H110V364" fill="none" stroke="#555" stroke-width="2"  marker-end="url(#a)"/>
+<text x="122" y="558" font-size="12.5" fill="#444" text-anchor="start">position targets for the motors</text>
+<path d="M230 362V486H338" fill="none" stroke="#c4511a" stroke-width="2" stroke-dasharray='6 4' marker-end="url(#t)"/>
+<text x="222" y="420" font-size="12.5" fill="#444" text-anchor="end">results</text>
+<path d="M580 486H610V334H638" fill="none" stroke="#c4511a" stroke-width="2" stroke-dasharray='6 4' marker-end="url(#t)"/>
+<text x="604" y="405" font-size="12.5" fill="#444" text-anchor="end">updates</text>
+<path d="M340 699H282" fill="none" stroke="#555" stroke-width="2"  marker-end="url(#a)"/>
+<path d="M580 699H638" fill="none" stroke="#555" stroke-width="2"  marker-end="url(#a)"/>
+<path d="M880 699H938" fill="none" stroke="#555" stroke-width="2"  marker-end="url(#a)"/>
+</svg>

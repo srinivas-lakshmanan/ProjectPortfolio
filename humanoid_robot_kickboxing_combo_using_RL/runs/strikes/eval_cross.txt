@@ -1,0 +1,129 @@
+solver iterations limit reached - please increase iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, Driver 13.5
+   Devices:
+     "cpu"      : "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
+     "cuda:0"   : "NVIDIA GeForce RTX 4070 Laptop GPU" (8 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\srini\AppData\Local\NVIDIA\warp\Cache\1.20.1
+Module newton._src.geometry.inertia 05b0324 load on device 'cuda:0' took 4.37 ms  (cached)
+Module validate_and_correct_inertia_kernel_2b7d4fc4 2b7d4fc load on device 'cuda:0' took 3.20 ms  (cached)
+Module compute_body_inverses_kernel_965d2aff 965d2af load on device 'cuda:0' took 2.10 ms  (cached)
+Module newton._src.geometry.bvh 941259d load on device 'cuda:0' took 4.22 ms  (cached)
+Module newton._src.solvers.mujoco.kernels 06ac8d7 load on device 'cuda:0' took 26.92 ms  (cached)
+Module repeat_array_kernel_6a179b05 d7e42fb load on device 'cuda:0' took 2.86 ms  (cached)
+Module repeat_array_kernel_6a179b05 4d7e42c load on device 'cuda:0' took 3.20 ms  (cached)
+Module mujoco_warp._src.set_const d83aca8 load on device 'cuda:0' took 6.89 ms  (cached)
+Module mujoco_warp._src.smooth 49ee256 load on device 'cuda:0' took 8.66 ms  (cached)
+Module _crb_subtree__locals__kernel_bd9af3f7 bd9af3f load on device 'cuda:0' took 3.24 ms  (cached)
+Module _M__locals__kernel_b01af9d8 b01af9d load on device 'cuda:0' took 3.36 ms  (cached)
+Module _small_cholesky_factorize_block__locals__kernel_0f6b17fa 3517b4b load on device 'cuda:0' took 3.69 ms  (cached)
+Module _tile_cholesky_factorize_block__locals__kernel_0c203f7d 6ae38d8 load on device 'cuda:0' took 6.00 ms  (cached)
+Module _transmission__locals__kernel_58867b04 58867b0 load on device 'cuda:0' took 3.69 ms  (cached)
+Module _small_cholesky_solve_block__locals__kernel_1ed5eeb0 0f7ded0 load on device 'cuda:0' took 3.33 ms  (cached)
+Module _tile_cholesky_solve_block__locals__kernel_61c8679e e115212 load on device 'cuda:0' took 4.81 ms  (cached)
+Module validate_and_correct_inertia_kernel_2b7d4fc4 b029a1e load on device 'cpu' took 3.73 ms  (cached)
+Module compute_body_inverses_kernel_965d2aff baa1350 load on device 'cpu' took 1.68 ms  (cached)
+Module newton._src.geometry.bvh 596a41f load on device 'cpu' took 1.56 ms  (cached)
+Module newton._src.sim.articulation 66ec7ad load on device 'cpu' took 1.33 ms  (cached)
+Module create_eval_articulation_fk_tile__locals__eval_articulation_fk_tile_ea6012da 0b0dd4b load on device 'cuda:0' took 3.96 ms  (cached)
+Module g1_combo.sim 9b59d10 load on device 'cuda:0' took 3.23 ms  (cached)
+Module _nxn_broadphase__locals__kernel_177f4be3 177f4be load on device 'cuda:0' took 3.41 ms  (cached)
+Module _nxn_broadphase__locals__kernel_177f4be3 7d14ff9 load on device 'cuda:0' took 2.63 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_b017cb74 b017cb7 load on device 'cuda:0' took 8.27 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_6f8a6eb4 6f8a6eb load on device 'cuda:0' took 5.25 ms  (cached)
+Module _comvel_branch__locals__kernel_6dd7a07b 6dd7a07 load on device 'cuda:0' took 3.59 ms  (cached)
+Module mujoco_warp._src.constraint dada579 load on device 'cuda:0' took 2.88 ms  (cached)
+Module _equality_weld__locals__kernel_c588488c c588488 load on device 'cuda:0' took 4.02 ms  (cached)
+Module _friction_dof__locals__kernel_e84bd0eb e84bd0e load on device 'cuda:0' took 2.88 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_b34363ec b34363e load on device 'cuda:0' took 3.19 ms  (cached)
+Module _efc_contact_init__locals__kernel_bd0acf0f bd0acf0 load on device 'cuda:0' took 3.22 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_97879f30 1892218 load on device 'cuda:0' took 3.34 ms  (cached)
+Module _efc_contact_update__locals__kernel_c55ef6b6 c55ef6b load on device 'cuda:0' took 2.65 ms  (cached)
+Module _check_overflow_builder__locals___check_overflow_a68a87f7 a68a87f load on device 'cuda:0' took 3.05 ms  (cached)
+Module mujoco_warp._src.forward 9ffd342 load on device 'cuda:0' took 6.03 ms  (cached)
+Module mujoco_warp._src.passive 9fc1fe0 load on device 'cuda:0' took 6.40 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_d0f0984e d0f0984 load on device 'cuda:0' took 3.26 ms  (cached)
+Module _qfrc_actuator__locals__kernel_0a9ef450 0a9ef45 load on device 'cuda:0' took 2.72 ms  (cached)
+Module _qfrc_smooth__locals__kernel_a0589e4a a0589e4 load on device 'cuda:0' took 2.69 ms  (cached)
+Module _apply_ft_scatter__locals__kernel_a081cbb9 a081cbb load on device 'cuda:0' took 2.56 ms  (cached)
+Module _solve_init_dof__locals__kernel_e809c6fd e809c6f load on device 'cuda:0' took 2.77 ms  (cached)
+Module _inertia_scale__locals__kernel_df223018 df22301 load on device 'cuda:0' took 2.85 ms  (cached)
+Module mujoco_warp._src.solver 8da1eba load on device 'cuda:0' took 3.40 ms  (cached)
+Module _mul_jac_vec_kernel__locals__kernel_efb93a8c efb93a8 load on device 'cuda:0' took 2.50 ms  (cached)
+Module mul_m_kernel__locals___mul_m_743d2078 743d207 load on device 'cuda:0' took 2.41 ms  (cached)
+Module _update_constraint_efc__locals__kernel_f88fb519 f88fb51 load on device 'cuda:0' took 2.63 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_dense__locals__kernel_b9b7c3d5 b9b7c3d load on device 'cuda:0' took 2.59 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_902b3c52 902b3c5 load on device 'cuda:0' took 2.99 ms  (cached)
+Module _update_gradient_grad__locals__kernel_90c32388 90c3238 load on device 'cuda:0' took 3.03 ms  (cached)
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_258bfdf6 93d8ff7 load on device 'cuda:0' took 5.01 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_cad04634 0f82415 load on device 'cuda:0' took 4.41 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_0497741a c072a53 load on device 'cuda:0' took 5.54 ms  (cached)
+Module _solve_done__locals__kernel_6032df01 6032df0 load on device 'cuda:0' took 4.66 ms  (cached)
+Module mujoco_warp._src.derivative fd3b718 load on device 'cuda:0' took 5.49 ms  (cached)
+Module _qderiv_actuator_passive_actuation_sparse__locals__kernel_b15e99dd b15e99d load on device 'cuda:0' took 2.81 ms  (cached)
+Module _qderiv_actuator_passive__locals__kernel_fd4ba428 fd4ba42 load on device 'cuda:0' took 2.53 ms  (cached)
+Module _small_cholesky_factorize_solve_block__locals__kernel_3d6a7cff cbf3f7c load on device 'cuda:0' took 2.75 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_0368b407 80ca591 load on device 'cuda:0' took 4.23 ms  (cached)
+Module _next_velocity__locals__kernel_956ee8f3 956ee8f load on device 'cuda:0' took 2.42 ms  (cached)
+Module _next_position__locals__kernel_cfe076c2 cfe076c load on device 'cuda:0' took 2.54 ms  (cached)
+Module create_convert_mjw_contacts_to_newton_kernel__locals__convert_mjw_contacts_to_newton_kernel_671f3093 671f309 load on device 'cuda:0' took 3.64 ms  (cached)
+Module newton._src.sensors.sensor_contact 92ae453 load on device 'cuda:0' took 2.97 ms  (cached)
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ['policy']
+	 critic :  ['policy', 'critic']
+--------------------------------------------------------------------------------
+Actor Model: MLPModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=168, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=23, bias=True)
+  )
+)
+Critic Model: MLPModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (mlp): MLP(
+    (0): Linear(in_features=220, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+{
+ "checkpoint": "model_1199.pt",
+ "task": "cross",
+ "worlds": 1000,
+ "no_policy": {
+  "success": 0.0,
+  "landed": 0.0,
+  "fell": 1.0,
+  "over_speed_limit": 0.0,
+  "median_top_joint_speed": null,
+  "touched_bag": 0.0,
+  "median_speed_into_bag_m_s": null,
+  "median_height_m": null,
+  "median_peak_force_N": null
+ },
+ "policy": {
+  "success": 1.0,
+  "landed": 1.0,
+  "fell": 0.0,
+  "over_speed_limit": 0.0,
+  "median_top_joint_speed": 0.611,
+  "touched_bag": 1.0,
+  "median_speed_into_bag_m_s": 6.889,
+  "median_height_m": 1.123,
+  "median_peak_force_N": 1639.806
+ }
+}

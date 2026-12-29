@@ -1,0 +1,49 @@
+{
+ "checkpoint": "model_699.pt",
+ "task": "guard",
+ "worlds": 1000,
+ "no_policy": {
+  "0.0 m/s": {
+   "standing": 0.96,
+   "end_drift_m": 0.031
+  },
+  "0.3 m/s": {
+   "standing": 0.01,
+   "end_drift_m": 0.24
+  },
+  "0.6 m/s": {
+   "standing": 0.0,
+   "end_drift_m": null
+  },
+  "0.9 m/s": {
+   "standing": 0.0,
+   "end_drift_m": null
+  },
+  "1.2 m/s": {
+   "standing": 0.0,
+   "end_drift_m": null
+  }
+ },
+ "policy": {
+  "0.0 m/s": {
+   "standing": 1.0,
+   "end_drift_m": 0.011
+  },
+  "0.3 m/s": {
+   "standing": 1.0,
+   "end_drift_m": 0.011
+  },
+  "0.6 m/s": {
+   "standing": 1.0,
+   "end_drift_m": 0.011
+  },
+  "0.9 m/s": {
+   "standing": 0.92,
+   "end_drift_m": 0.01
+  },
+  "1.2 m/s": {
+   "standing": 0.45,
+   "end_drift_m": 0.011
+  }
+ }
+}

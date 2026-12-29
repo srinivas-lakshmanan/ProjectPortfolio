@@ -1,0 +1,27 @@
+{
+ "checkpoint": "model_599.pt",
+ "task": "rear_kick_leg",
+ "worlds": 1000,
+ "no_policy": {
+  "success": 0.0,
+  "landed": 0.0,
+  "fell": 1.0,
+  "over_speed_limit": 0.0,
+  "median_top_joint_speed": null,
+  "touched_bag": 0.0,
+  "median_speed_into_bag_m_s": null,
+  "median_height_m": null,
+  "median_peak_force_N": null
+ },
+ "policy": {
+  "success": 1.0,
+  "landed": 1.0,
+  "fell": 0.0,
+  "over_speed_limit": 0.0,
+  "median_top_joint_speed": 0.752,
+  "touched_bag": 1.0,
+  "median_speed_into_bag_m_s": 7.416,
+  "median_height_m": 0.429,
+  "median_peak_force_N": 2359.273
+ }
+}
