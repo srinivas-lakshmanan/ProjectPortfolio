@@ -31,3 +31,14 @@ The motion was optimized for one bag position and start stance; it does not aim.
 ## Re-optimizing
     python -m h1_kick.optimize --name new --init kick --gens 200 --sigma 0.12 --duration 4.5
     python run_kick.py --motion new
+
+## Third-party assets
+The H1 robot model in `H1/` derives from Unitree Robotics' robot description, BSD 3-Clause: see `H1/LICENSE`.
+That license covers the robot model only, not the heavy bag or the code in this project.
+
+### Heavy bag: download it yourself
+The bag model is not included, because its license (CGTrader Royalty Free) does not allow sharing the file. Before running
+anything, download it from
+https://www.cgtrader.com/free-3d-models/sports/equipment/boxing-punching-bag-with-wall-mount-game-ready
+and save it as `heavy_bag.usd` in this folder. The code expects the meshes `/low/bag`, `/low/strips`, `/low/chain` and `/low/stand`.
+CGTrader's terms for free downloads also restrict use for machine learning (section 19.2): check them before training.

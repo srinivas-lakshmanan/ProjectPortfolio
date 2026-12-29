@@ -245,3 +245,9 @@ closed-loop tracking, failure propagation, invalid solutions, and model equation
 ROS adapter tests use node/message doubles and also exercise the real MPC solver.
 They do not verify DDS discovery, Isaac Sim wiring, or ROS runtime compatibility;
 those require a running ROS 2/Isaac Sim environment.
+
+## Third-party assets
+The scenes in `simulation/isaac_sim_scene/` load the TurtleBot3 Burger from the NVIDIA Isaac Sim asset server; the robot
+model itself is not stored in this repository. It derives from ROBOTIS `turtlebot3_description`
+(https://github.com/ROBOTIS-GIT/turtlebot3), Apache License 2.0: see
+`simulation/isaac_sim_scene/LICENSE-TurtleBot3.txt`. That license does not cover the code in this project.

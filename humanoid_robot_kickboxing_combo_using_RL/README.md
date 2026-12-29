@@ -118,3 +118,15 @@ weights. `leg` (knee over its speed limit) and `strikes`, `strikes2` (head kick 
   above 95% earns no bonus.
 - Strong pushes in the middle of a combo are the main remaining weakness: at 0.9 m/s a third of combos lose a strike or fall.
 - Armatures, bag mass, damping and contact softness are estimates, not measurements.
+
+
+## Third-party assets
+The G1 robot model in `G1_23dof/` derives from Unitree Robotics' robot description, BSD 3-Clause: see `G1_23dof/LICENSE`.
+That license covers the robot model only, not the heavy bag or the code in this project.
+
+### Heavy bag: download it yourself
+The bag model is not included, because its license (CGTrader Royalty Free) does not allow sharing the file. Before running
+anything, download it from
+https://www.cgtrader.com/free-3d-models/sports/equipment/boxing-punching-bag-with-wall-mount-game-ready
+and save it as `heavy_bag.usd` in this folder. The code expects the meshes `/low/bag`, `/low/strips`, `/low/chain` and `/low/stand`.
+CGTrader's terms for free downloads also restrict use for machine learning (section 19.2): check them before training.

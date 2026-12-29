@@ -1,0 +1,1471 @@
+{
+ "conventions": "SI units, radians, Z up, quaternions xyzw. The robot starts at the origin and the bag hangs on +X.",
+ "control": {
+  "policy_hz": 50,
+  "physics_hz": 200,
+  "action_size": 23,
+  "action_clip": 6.0,
+  "action_scale_rad": 0.25,
+  "observation_size": 168,
+  "observation_clip": 20.0
+ },
+ "skills": [
+  "guard",
+  "jab",
+  "cross",
+  "switch_kick",
+  "rear_kick_head",
+  "rear_kick_leg"
+ ],
+ "tasks": [
+  "guard",
+  "jab",
+  "cross",
+  "switch_kick",
+  "rear_kick_head",
+  "rear_kick_leg",
+  "combo_head",
+  "combo_leg"
+ ],
+ "initial_state": {
+  "pelvis_position": [
+   -0.02,
+   0.02,
+   0.7
+  ],
+  "pelvis_quat_xyzw": [
+   0.0,
+   0.0,
+   -0.3007057995042731,
+   0.9537169507482269
+  ],
+  "joint_positions": "guard_rad of each joint",
+  "velocities": 0
+ },
+ "strike_scoring": {
+  "height_tolerance_m": 0.1,
+  "min_speed_into_bag_m_s": 1.0,
+  "strikes": {
+   "jab": {
+    "first_contact": [
+     "left_fist"
+    ],
+    "link": "left_elbow_roll_link",
+    "point_in_link_m": [
+     0.195,
+     0,
+     0
+    ],
+    "height_m": 1.12,
+    "direction_into_bag": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "cross": {
+    "first_contact": [
+     "right_fist"
+    ],
+    "link": "right_elbow_roll_link",
+    "point_in_link_m": [
+     0.195,
+     0,
+     0
+    ],
+    "height_m": 1.12,
+    "direction_into_bag": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "switch_kick": {
+    "first_contact": [
+     "left_shin",
+     "left_instep"
+    ],
+    "link": "left_knee_link",
+    "point_in_link_m": [
+     0.012,
+     0.004,
+     -0.2
+    ],
+    "height_m": 0.8,
+    "direction_into_bag": [
+     0.6427876096865394,
+     -0.766044443118978,
+     0.0
+    ]
+   },
+   "rear_kick_head": {
+    "first_contact": [
+     "right_shin",
+     "right_instep"
+    ],
+    "link": "right_knee_link",
+    "point_in_link_m": [
+     0.012,
+     -0.004,
+     -0.25
+    ],
+    "height_m": 1.12,
+    "direction_into_bag": [
+     0.6427876096865394,
+     0.766044443118978,
+     0.0
+    ]
+   },
+   "rear_kick_leg": {
+    "first_contact": [
+     "right_shin",
+     "right_instep"
+    ],
+    "link": "right_knee_link",
+    "point_in_link_m": [
+     0.012,
+     -0.004,
+     -0.18
+    ],
+    "height_m": 0.42,
+    "direction_into_bag": [
+     0.6427876096865394,
+     0.766044443118978,
+     0.0
+    ]
+   }
+  }
+ },
+ "bag": {
+  "swing_damping_Nms_per_rad": 15.0,
+  "mass_kg": 30.0
+ },
+ "training_solver": {
+  "name": "MuJoCo (mujoco_warp) through Newton",
+  "integrator": "implicitfast",
+  "friction_cone": "elliptic",
+  "impratio": 10.0,
+  "iterations": 20,
+  "line_search_iterations": 30,
+  "friction_combine": "max of the two materials"
+ },
+ "bodies": [
+  {
+   "name": "pelvis",
+   "mass_kg": 2.8600008487701416,
+   "com_m": [
+    0.0,
+    0.0,
+    -0.07604996860027313
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.007924310863018036,
+     0.0,
+     1.6000012692529708e-06
+    ],
+    [
+     0.0,
+     0.006993710529059172,
+     0.0
+    ],
+    [
+     1.6000012692529708e-06,
+     0.0,
+     0.005950402934104204
+    ]
+   ]
+  },
+  {
+   "name": "left_hip_pitch_link",
+   "mass_kg": 1.2990000247955322,
+   "com_m": [
+    0.001962000038474798,
+    0.04939199984073639,
+    -0.0009410000056959689
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.0013873009011149406,
+     -1.630001497687772e-05,
+     -1.0000136398957693e-06
+    ],
+    [
+     -1.630001497687772e-05,
+     0.0009059004951268435,
+     -4.2400104575790465e-05
+    ],
+    [
+     -1.0000131851484184e-06,
+     -4.240013731759973e-05,
+     0.0009196006576530635
+    ]
+   ]
+  },
+  {
+   "name": "left_hip_roll_link",
+   "mass_kg": 1.4459999799728394,
+   "com_m": [
+    0.02475699968636036,
+    -0.0010359999723732471,
+    -0.08632300049066544
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.0022702007554471493,
+     -3.7000190786784515e-06,
+     -0.00037889997474849224
+    ],
+    [
+     -3.7000140764575917e-06,
+     0.0023040007799863815,
+     -1.7999995179707184e-05
+    ],
+    [
+     -0.00037890009116381407,
+     -1.799999881768599e-05,
+     0.001600100309588015
+    ]
+   ]
+  },
+  {
+   "name": "left_hip_yaw_link",
+   "mass_kg": 2.052000045776367,
+   "com_m": [
+    -0.053553998470306396,
+    -0.011477000080049038,
+    -0.14067000150680542
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.008726402185857296,
+     -0.00044020020868629217,
+     -0.003667599754408002
+    ],
+    [
+     -0.00044020009227097034,
+     0.011374003253877163,
+     -0.0006654001190327108
+    ],
+    [
+     -0.0036675992887467146,
+     -0.0006654001190327108,
+     0.004279000218957663
+    ]
+   ]
+  },
+  {
+   "name": "left_knee_link",
+   "mass_kg": 2.252000093460083,
+   "com_m": [
+    0.005504999775439501,
+    0.006533999927341938,
+    -0.11662899702787399
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.012443839572370052,
+     5.349612911231816e-05,
+     -0.0004376410797704011
+    ],
+    [
+     5.3496009059017524e-05,
+     0.01267490815371275,
+     -0.0006824993179179728
+    ],
+    [
+     -0.0004376410797704011,
+     -0.0006824993179179728,
+     0.001986501971259713
+    ]
+   ]
+  },
+  {
+   "name": "left_ankle_pitch_link",
+   "mass_kg": 0.07400000095367432,
+   "com_m": [
+    -0.007269000168889761,
+    0.0,
+    0.011137000285089016
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     8.39999847812578e-06,
+     0.0,
+     -2.8999991172895534e-06
+    ],
+    [
+     0.0,
+     1.8899996575783007e-05,
+     0.0
+    ],
+    [
+     -2.899999344663229e-06,
+     0.0,
+     1.2599999536178075e-05
+    ]
+   ]
+  },
+  {
+   "name": "left_ankle_roll_link",
+   "mass_kg": 0.39100000262260437,
+   "com_m": [
+    0.024762000888586044,
+    1.9999999494757503e-05,
+    -0.012525999918580055
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.00015519997396040708,
+     -1.0000002959031917e-07,
+     7.509985152864829e-05
+    ],
+    [
+     -1.0000001537946446e-07,
+     0.0010657001985237002,
+     9.999968142437865e-08
+    ],
+    [
+     7.50998588046059e-05,
+     9.999965300266922e-08,
+     0.0010979999788105488
+    ]
+   ]
+  },
+  {
+   "name": "right_hip_pitch_link",
+   "mass_kg": 1.2990000247955322,
+   "com_m": [
+    0.001962000038474798,
+    -0.04939199984073639,
+    -0.0009410000056959689
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.0013873009011149406,
+     1.630001497687772e-05,
+     -1.0000136398957693e-06
+    ],
+    [
+     1.630001497687772e-05,
+     0.0009059004951268435,
+     4.2400104575790465e-05
+    ],
+    [
+     -1.0000131851484184e-06,
+     4.240013731759973e-05,
+     0.0009196006576530635
+    ]
+   ]
+  },
+  {
+   "name": "right_hip_roll_link",
+   "mass_kg": 1.4459999799728394,
+   "com_m": [
+    0.02475699968636036,
+    0.0010359999723732471,
+    -0.08632300049066544
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.0022702007554471493,
+     3.7000190786784515e-06,
+     -0.00037889997474849224
+    ],
+    [
+     3.7000140764575917e-06,
+     0.0023040007799863815,
+     1.7999995179707184e-05
+    ],
+    [
+     -0.00037890009116381407,
+     1.799999881768599e-05,
+     0.001600100309588015
+    ]
+   ]
+  },
+  {
+   "name": "right_hip_yaw_link",
+   "mass_kg": 2.052000045776367,
+   "com_m": [
+    -0.053553998470306396,
+    0.011477000080049038,
+    -0.14067000150680542
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.008726402185857296,
+     0.00044020020868629217,
+     -0.003667599754408002
+    ],
+    [
+     0.00044020009227097034,
+     0.011374003253877163,
+     0.0006654001190327108
+    ],
+    [
+     -0.0036675992887467146,
+     0.0006654001190327108,
+     0.004279000218957663
+    ]
+   ]
+  },
+  {
+   "name": "right_knee_link",
+   "mass_kg": 2.252000093460083,
+   "com_m": [
+    0.005504999775439501,
+    -0.006533999927341938,
+    -0.11662899702787399
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.012443839572370052,
+     -5.349612911231816e-05,
+     -0.0004376410797704011
+    ],
+    [
+     -5.3496009059017524e-05,
+     0.01267490815371275,
+     0.0006824993179179728
+    ],
+    [
+     -0.0004376410797704011,
+     0.0006824993179179728,
+     0.001986501971259713
+    ]
+   ]
+  },
+  {
+   "name": "right_ankle_pitch_link",
+   "mass_kg": 0.07400000095367432,
+   "com_m": [
+    -0.007269000168889761,
+    0.0,
+    0.011137000285089016
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     8.39999847812578e-06,
+     0.0,
+     -2.8999991172895534e-06
+    ],
+    [
+     0.0,
+     1.8899996575783007e-05,
+     0.0
+    ],
+    [
+     -2.899999344663229e-06,
+     0.0,
+     1.2599999536178075e-05
+    ]
+   ]
+  },
+  {
+   "name": "right_ankle_roll_link",
+   "mass_kg": 0.39100000262260437,
+   "com_m": [
+    0.024762000888586044,
+    -1.9999999494757503e-05,
+    -0.012525999918580055
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.00015519997396040708,
+     1.0000002959031917e-07,
+     7.509985152864829e-05
+    ],
+    [
+     1.0000001537946446e-07,
+     0.0010657001985237002,
+     -9.999968142437865e-08
+    ],
+    [
+     7.50998588046059e-05,
+     -9.999965300266922e-08,
+     0.0010979999788105488
+    ]
+   ]
+  },
+  {
+   "name": "torso_link",
+   "mass_kg": 7.520364284515381,
+   "com_m": [
+    0.0018779034726321697,
+    0.0022945685777813196,
+    0.20874744653701782
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.12847426533699036,
+     -0.00010162423859583214,
+     0.0011916273506358266
+    ],
+    [
+     -0.00010162424587178975,
+     0.11175175756216049,
+     0.0009540714672766626
+    ],
+    [
+     0.0011916274670511484,
+     0.0009540714672766626,
+     0.03507651761174202
+    ]
+   ]
+  },
+  {
+   "name": "left_shoulder_pitch_link",
+   "mass_kg": 0.7129999995231628,
+   "com_m": [
+    -0.0014309999532997608,
+    0.04881099984049797,
+    0.0013040000339969993
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.0004614001081790775,
+     -9.300021702074446e-06,
+     1.0000025213230401e-05
+    ],
+    [
+     -9.300014426116832e-06,
+     0.00041460004285909235,
+     5.4999973144731484e-06
+    ],
+    [
+     1.0000010661315173e-05,
+     5.500010047398973e-06,
+     0.00044160004472360015
+    ]
+   ]
+  },
+  {
+   "name": "left_shoulder_roll_link",
+   "mass_kg": 0.6420000195503235,
+   "com_m": [
+    -0.0034149999264627695,
+    0.006955000106245279,
+    -0.06459800153970718
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.0006158998585306108,
+     -9.737531419216905e-14,
+     -5.600001259153942e-06
+    ],
+    [
+     -6.700710272018393e-14,
+     0.0006834999658167362,
+     2.100000074278796e-06
+    ],
+    [
+     -5.600001259153942e-06,
+     2.100000074278796e-06,
+     0.00037299987161532044
+    ]
+   ]
+  },
+  {
+   "name": "left_shoulder_yaw_link",
+   "mass_kg": 0.7129999995231628,
+   "com_m": [
+    0.000375000003259629,
+    -0.00443999981507659,
+    -0.07237400114536285
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.0009698999347165227,
+     7.099942195054609e-06,
+     7.800002094882075e-06
+    ],
+    [
+     7.099942195054609e-06,
+     0.0009690999868325889,
+     -4.489998900680803e-05
+    ],
+    [
+     7.800002094882075e-06,
+     -4.489998900680803e-05,
+     0.0003826000029221177
+    ]
+   ]
+  },
+  {
+   "name": "left_elbow_pitch_link",
+   "mass_kg": 0.6010000109672546,
+   "com_m": [
+    0.06449700146913528,
+    0.0028729999903589487,
+    0.0
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.00028450001263991,
+     8.060000982368365e-05,
+     8.999990086522303e-09
+    ],
+    [
+     8.060001709964126e-05,
+     0.0004647000750992447,
+     5.000003966415534e-09
+    ],
+    [
+     8.999994527414401e-09,
+     5.000013292288941e-09,
+     0.0004712000663857907
+    ]
+   ]
+  },
+  {
+   "name": "left_elbow_roll_link",
+   "mass_kg": 0.7462805509567261,
+   "com_m": [
+    0.147152379155159,
+    -0.008724911138415337,
+    0.0002033187192864716
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.0005950969061814249,
+     0.0002255120489280671,
+     -1.2793017049261834e-05
+    ],
+    [
+     0.0002255120489280671,
+     0.002887710928916931,
+     -1.4345847887398122e-07
+    ],
+    [
+     -1.2793017049261834e-05,
+     -1.4345847887398122e-07,
+     0.0029024609830230474
+    ]
+   ]
+  },
+  {
+   "name": "right_shoulder_pitch_link",
+   "mass_kg": 0.7129999995231628,
+   "com_m": [
+    -0.0014309999532997608,
+    -0.04881099984049797,
+    0.0013040000339969993
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.0004614001081790775,
+     9.300021702074446e-06,
+     1.0000025213230401e-05
+    ],
+    [
+     9.300014426116832e-06,
+     0.00041460004285909235,
+     -5.4999973144731484e-06
+    ],
+    [
+     1.0000010661315173e-05,
+     -5.500010047398973e-06,
+     0.00044160004472360015
+    ]
+   ]
+  },
+  {
+   "name": "right_shoulder_roll_link",
+   "mass_kg": 0.6420000195503235,
+   "com_m": [
+    -0.0034149999264627695,
+    -0.006955000106245279,
+    -0.06459800153970718
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.0006158998585306108,
+     9.737531419216905e-14,
+     -5.600001259153942e-06
+    ],
+    [
+     6.700710272018393e-14,
+     0.0006834999658167362,
+     -2.100000074278796e-06
+    ],
+    [
+     -5.600001259153942e-06,
+     -2.100000074278796e-06,
+     0.00037299987161532044
+    ]
+   ]
+  },
+  {
+   "name": "right_shoulder_yaw_link",
+   "mass_kg": 0.7129999995231628,
+   "com_m": [
+    0.000375000003259629,
+    0.00443999981507659,
+    -0.07237400114536285
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.0009698999347165227,
+     -7.099942195054609e-06,
+     7.800002094882075e-06
+    ],
+    [
+     -7.099942195054609e-06,
+     0.0009690999868325889,
+     4.489998900680803e-05
+    ],
+    [
+     7.800002094882075e-06,
+     4.489998900680803e-05,
+     0.0003826000029221177
+    ]
+   ]
+  },
+  {
+   "name": "right_elbow_pitch_link",
+   "mass_kg": 0.6010000109672546,
+   "com_m": [
+    0.06449700146913528,
+    -0.0028729999903589487,
+    0.0
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.00028450001263991,
+     -8.060000982368365e-05,
+     8.999990086522303e-09
+    ],
+    [
+     -8.060001709964126e-05,
+     0.0004647000750992447,
+     -5.000003966415534e-09
+    ],
+    [
+     8.999994527414401e-09,
+     -5.000013292288941e-09,
+     0.0004712000663857907
+    ]
+   ]
+  },
+  {
+   "name": "right_elbow_roll_link",
+   "mass_kg": 0.7462805509567261,
+   "com_m": [
+    0.147152379155159,
+    0.008724911138415337,
+    0.0002033187192864716
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     0.0005950969061814249,
+     -0.0002255120489280671,
+     -1.2793017049261834e-05
+    ],
+    [
+     -0.0002255120489280671,
+     0.002887710928916931,
+     1.4345847887398122e-07
+    ],
+    [
+     -1.2793017049261834e-05,
+     1.4345847887398122e-07,
+     0.0029024609830230474
+    ]
+   ]
+  },
+  {
+   "name": "heavy_bag",
+   "mass_kg": 30.0,
+   "com_m": [
+    0.0,
+    0.0,
+    -1.1764339208602905
+   ],
+   "inertia_about_com_kgm2": [
+    [
+     3.3081154823303223,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     3.3081154823303223,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.4351970851421356
+    ]
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "left_hip_pitch_joint",
+   "parent": "pelvis",
+   "child": "left_hip_pitch_link",
+   "lower_rad": -2.3499996662139893,
+   "upper_rad": 3.049999952316284,
+   "stiffness_Nm_per_rad": 300.0,
+   "damping_Nms_per_rad": 6.0,
+   "max_torque_Nm": 88.0,
+   "armature_kgm2": 0.010200000368058681,
+   "speed_limit_rad_s": 32.0,
+   "guard_rad": -0.4260750442350175
+  },
+  {
+   "name": "left_hip_roll_joint",
+   "parent": "left_hip_pitch_link",
+   "child": "left_hip_roll_link",
+   "lower_rad": -0.25999996066093445,
+   "upper_rad": 2.5299997329711914,
+   "stiffness_Nm_per_rad": 300.0,
+   "damping_Nms_per_rad": 6.0,
+   "max_torque_Nm": 88.0,
+   "armature_kgm2": 0.025100000202655792,
+   "speed_limit_rad_s": 32.0,
+   "guard_rad": 0.23228515116436405
+  },
+  {
+   "name": "left_hip_yaw_joint",
+   "parent": "left_hip_roll_link",
+   "child": "left_hip_yaw_link",
+   "lower_rad": -2.749999761581421,
+   "upper_rad": 2.749999761581421,
+   "stiffness_Nm_per_rad": 200.0,
+   "damping_Nms_per_rad": 4.0,
+   "max_torque_Nm": 88.0,
+   "armature_kgm2": 0.010200000368058681,
+   "speed_limit_rad_s": 32.0,
+   "guard_rad": 0.2640096492484819
+  },
+  {
+   "name": "left_knee_joint",
+   "parent": "left_hip_yaw_link",
+   "child": "left_knee_link",
+   "lower_rad": -0.3348899781703949,
+   "upper_rad": 2.5448997020721436,
+   "stiffness_Nm_per_rad": 400.0,
+   "damping_Nms_per_rad": 7.0,
+   "max_torque_Nm": 139.0,
+   "armature_kgm2": 0.025100000202655792,
+   "speed_limit_rad_s": 20.000001907348633,
+   "guard_rad": 0.5064298108093511
+  },
+  {
+   "name": "left_ankle_pitch_joint",
+   "parent": "left_knee_link",
+   "child": "left_ankle_pitch_link",
+   "lower_rad": -0.6799999475479126,
+   "upper_rad": 0.7299999594688416,
+   "stiffness_Nm_per_rad": 200.0,
+   "damping_Nms_per_rad": 4.0,
+   "max_torque_Nm": 40.0,
+   "armature_kgm2": 0.007199999876320362,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": -0.05358696690028664
+  },
+  {
+   "name": "left_ankle_roll_joint",
+   "parent": "left_ankle_pitch_link",
+   "child": "left_ankle_roll_link",
+   "lower_rad": -0.26179996132850647,
+   "upper_rad": 0.26179996132850647,
+   "stiffness_Nm_per_rad": 200.0,
+   "damping_Nms_per_rad": 4.0,
+   "max_torque_Nm": 40.0,
+   "armature_kgm2": 0.007199999876320362,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": 0.023881746026370426
+  },
+  {
+   "name": "right_hip_pitch_joint",
+   "parent": "pelvis",
+   "child": "right_hip_pitch_link",
+   "lower_rad": -2.3499996662139893,
+   "upper_rad": 3.049999952316284,
+   "stiffness_Nm_per_rad": 300.0,
+   "damping_Nms_per_rad": 6.0,
+   "max_torque_Nm": 88.0,
+   "armature_kgm2": 0.010200000368058681,
+   "speed_limit_rad_s": 32.0,
+   "guard_rad": -0.2045527059925598
+  },
+  {
+   "name": "right_hip_roll_joint",
+   "parent": "right_hip_pitch_link",
+   "child": "right_hip_roll_link",
+   "lower_rad": -2.5299997329711914,
+   "upper_rad": 0.25999996066093445,
+   "stiffness_Nm_per_rad": 300.0,
+   "damping_Nms_per_rad": 6.0,
+   "max_torque_Nm": 88.0,
+   "armature_kgm2": 0.025100000202655792,
+   "speed_limit_rad_s": 32.0,
+   "guard_rad": -0.23933519280349771
+  },
+  {
+   "name": "right_hip_yaw_joint",
+   "parent": "right_hip_roll_link",
+   "child": "right_hip_yaw_link",
+   "lower_rad": -2.749999761581421,
+   "upper_rad": 2.749999761581421,
+   "stiffness_Nm_per_rad": 200.0,
+   "damping_Nms_per_rad": 4.0,
+   "max_torque_Nm": 88.0,
+   "armature_kgm2": 0.010200000368058681,
+   "speed_limit_rad_s": 32.0,
+   "guard_rad": -0.15816628634142352
+  },
+  {
+   "name": "right_knee_joint",
+   "parent": "right_hip_yaw_link",
+   "child": "right_knee_link",
+   "lower_rad": -0.3348899781703949,
+   "upper_rad": 2.5448997020721436,
+   "stiffness_Nm_per_rad": 400.0,
+   "damping_Nms_per_rad": 7.0,
+   "max_torque_Nm": 139.0,
+   "armature_kgm2": 0.025100000202655792,
+   "speed_limit_rad_s": 20.000001907348633,
+   "guard_rad": 0.5633250230406268
+  },
+  {
+   "name": "right_ankle_pitch_joint",
+   "parent": "right_knee_link",
+   "child": "right_ankle_pitch_link",
+   "lower_rad": -0.6799999475479126,
+   "upper_rad": 0.7299999594688416,
+   "stiffness_Nm_per_rad": 200.0,
+   "damping_Nms_per_rad": 4.0,
+   "max_torque_Nm": 40.0,
+   "armature_kgm2": 0.007199999876320362,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": -0.3243497080639879
+  },
+  {
+   "name": "right_ankle_roll_joint",
+   "parent": "right_ankle_pitch_link",
+   "child": "right_ankle_roll_link",
+   "lower_rad": -0.26179996132850647,
+   "upper_rad": 0.26179996132850647,
+   "stiffness_Nm_per_rad": 200.0,
+   "damping_Nms_per_rad": 4.0,
+   "max_torque_Nm": 40.0,
+   "armature_kgm2": 0.007199999876320362,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": 0.1165803454507128
+  },
+  {
+   "name": "torso_joint",
+   "parent": "pelvis",
+   "child": "torso_link",
+   "lower_rad": -2.618000030517578,
+   "upper_rad": 2.618000030517578,
+   "stiffness_Nm_per_rad": 150.0,
+   "damping_Nms_per_rad": 4.0,
+   "max_torque_Nm": 88.0,
+   "armature_kgm2": 0.010200000368058681,
+   "speed_limit_rad_s": 32.0,
+   "guard_rad": 0.15
+  },
+  {
+   "name": "left_shoulder_pitch_joint",
+   "parent": "torso_link",
+   "child": "left_shoulder_pitch_link",
+   "lower_rad": -2.967099666595459,
+   "upper_rad": 2.7925000190734863,
+   "stiffness_Nm_per_rad": 40.0,
+   "damping_Nms_per_rad": 1.5,
+   "max_torque_Nm": 21.0,
+   "armature_kgm2": 0.003599999938160181,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": -0.75
+  },
+  {
+   "name": "left_shoulder_roll_joint",
+   "parent": "left_shoulder_pitch_link",
+   "child": "left_shoulder_roll_link",
+   "lower_rad": -1.5881999731063843,
+   "upper_rad": 2.251499652862549,
+   "stiffness_Nm_per_rad": 40.0,
+   "damping_Nms_per_rad": 1.5,
+   "max_torque_Nm": 21.0,
+   "armature_kgm2": 0.003599999938160181,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": 0.15
+  },
+  {
+   "name": "left_shoulder_yaw_joint",
+   "parent": "left_shoulder_roll_link",
+   "child": "left_shoulder_yaw_link",
+   "lower_rad": -2.618000030517578,
+   "upper_rad": 2.618000030517578,
+   "stiffness_Nm_per_rad": 40.0,
+   "damping_Nms_per_rad": 1.5,
+   "max_torque_Nm": 21.0,
+   "armature_kgm2": 0.003599999938160181,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": 0.0
+  },
+  {
+   "name": "left_elbow_pitch_joint",
+   "parent": "left_shoulder_yaw_link",
+   "child": "left_elbow_pitch_link",
+   "lower_rad": -0.22679997980594635,
+   "upper_rad": 3.420799732208252,
+   "stiffness_Nm_per_rad": 40.0,
+   "damping_Nms_per_rad": 1.5,
+   "max_torque_Nm": 21.0,
+   "armature_kgm2": 0.003599999938160181,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": -0.15
+  },
+  {
+   "name": "left_elbow_roll_joint",
+   "parent": "left_elbow_pitch_link",
+   "child": "left_elbow_roll_link",
+   "lower_rad": -2.094299793243408,
+   "upper_rad": 2.094299793243408,
+   "stiffness_Nm_per_rad": 40.0,
+   "damping_Nms_per_rad": 1.5,
+   "max_torque_Nm": 21.0,
+   "armature_kgm2": 0.003599999938160181,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": 0.0
+  },
+  {
+   "name": "right_shoulder_pitch_joint",
+   "parent": "torso_link",
+   "child": "right_shoulder_pitch_link",
+   "lower_rad": -2.967099666595459,
+   "upper_rad": 2.7925000190734863,
+   "stiffness_Nm_per_rad": 40.0,
+   "damping_Nms_per_rad": 1.5,
+   "max_torque_Nm": 21.0,
+   "armature_kgm2": 0.003599999938160181,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": -0.65
+  },
+  {
+   "name": "right_shoulder_roll_joint",
+   "parent": "right_shoulder_pitch_link",
+   "child": "right_shoulder_roll_link",
+   "lower_rad": -2.251499652862549,
+   "upper_rad": 1.5881999731063843,
+   "stiffness_Nm_per_rad": 40.0,
+   "damping_Nms_per_rad": 1.5,
+   "max_torque_Nm": 21.0,
+   "armature_kgm2": 0.003599999938160181,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": -0.15
+  },
+  {
+   "name": "right_shoulder_yaw_joint",
+   "parent": "right_shoulder_roll_link",
+   "child": "right_shoulder_yaw_link",
+   "lower_rad": -2.618000030517578,
+   "upper_rad": 2.618000030517578,
+   "stiffness_Nm_per_rad": 40.0,
+   "damping_Nms_per_rad": 1.5,
+   "max_torque_Nm": 21.0,
+   "armature_kgm2": 0.003599999938160181,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": 0.0
+  },
+  {
+   "name": "right_elbow_pitch_joint",
+   "parent": "right_shoulder_yaw_link",
+   "child": "right_elbow_pitch_link",
+   "lower_rad": -0.22679997980594635,
+   "upper_rad": 3.420799732208252,
+   "stiffness_Nm_per_rad": 40.0,
+   "damping_Nms_per_rad": 1.5,
+   "max_torque_Nm": 21.0,
+   "armature_kgm2": 0.003599999938160181,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": -0.2
+  },
+  {
+   "name": "right_elbow_roll_joint",
+   "parent": "right_elbow_pitch_link",
+   "child": "right_elbow_roll_link",
+   "lower_rad": -2.094299793243408,
+   "upper_rad": 2.094299793243408,
+   "stiffness_Nm_per_rad": 40.0,
+   "damping_Nms_per_rad": 1.5,
+   "max_torque_Nm": 21.0,
+   "armature_kgm2": 0.003599999938160181,
+   "speed_limit_rad_s": 53.0,
+   "guard_rad": 0.0
+  }
+ ],
+ "colliders": [
+  {
+   "name": "left_sole",
+   "link": "left_ankle_roll_link",
+   "type": "box",
+   "size_m": [
+    0.20310921967029572,
+    0.06546924263238907,
+    0.018507879227399826
+   ],
+   "position_m": [
+    0.035917047411203384,
+    2.220446049250313e-16,
+    -0.025170065462589264
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "friction": 0.8,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "right_sole",
+   "link": "right_ankle_roll_link",
+   "type": "box",
+   "size_m": [
+    0.20310921967029572,
+    0.06546924263238907,
+    0.018507879227399826
+   ],
+   "position_m": [
+    0.035917047411203384,
+    2.220446049250313e-16,
+    -0.025170065462589264
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "friction": 0.8,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "chest",
+   "link": "torso_link",
+   "type": "box",
+   "size_m": [
+    0.11999999731779099,
+    0.22021764516830444,
+    0.2897578775882721
+   ],
+   "position_m": [
+    -0.0062025305815041065,
+    0.0,
+    0.16476322710514069
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "friction": 0.8,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "left_fist",
+   "link": "left_elbow_roll_link",
+   "type": "sphere",
+   "radius_m": 0.04500000178813934,
+   "position_m": [
+    0.19499999284744263,
+    0.0,
+    0.0
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "friction": 0.6,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "left_forearm",
+   "link": "left_elbow_roll_link",
+   "type": "capsule along local z",
+   "radius_m": 0.03200000151991844,
+   "cylinder_length_m": 0.1599999964237213,
+   "position_m": [
+    0.04500000178813934,
+    0.0,
+    0.0
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.7071067690849304,
+    0.0,
+    0.7071067690849304
+   ],
+   "friction": 0.6,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "left_shin",
+   "link": "left_knee_link",
+   "type": "capsule along local z",
+   "radius_m": 0.04500000178813934,
+   "cylinder_length_m": 0.20000000298023224,
+   "position_m": [
+    0.012000000104308128,
+    0.004000000189989805,
+    -0.15000000596046448
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "friction": 0.6,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "left_instep",
+   "link": "left_ankle_roll_link",
+   "type": "capsule along local z",
+   "radius_m": 0.02800000086426735,
+   "cylinder_length_m": 0.10999999940395355,
+   "position_m": [
+    0.05000000074505806,
+    0.0,
+    0.004000000189989805
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.7071067690849304,
+    0.0,
+    0.7071067690849304
+   ],
+   "friction": 0.6,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "left_thigh",
+   "link": "left_hip_yaw_link",
+   "type": "capsule along local z",
+   "radius_m": 0.05000000074505806,
+   "cylinder_length_m": 0.11999999731779099,
+   "position_m": [
+    -0.029999999329447746,
+    0.0,
+    -0.10000000149011612
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "friction": 0.6,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "right_fist",
+   "link": "right_elbow_roll_link",
+   "type": "sphere",
+   "radius_m": 0.04500000178813934,
+   "position_m": [
+    0.19499999284744263,
+    0.0,
+    0.0
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "friction": 0.6,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "right_forearm",
+   "link": "right_elbow_roll_link",
+   "type": "capsule along local z",
+   "radius_m": 0.03200000151991844,
+   "cylinder_length_m": 0.1599999964237213,
+   "position_m": [
+    0.04500000178813934,
+    0.0,
+    0.0
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.7071067690849304,
+    0.0,
+    0.7071067690849304
+   ],
+   "friction": 0.6,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "right_shin",
+   "link": "right_knee_link",
+   "type": "capsule along local z",
+   "radius_m": 0.04500000178813934,
+   "cylinder_length_m": 0.20000000298023224,
+   "position_m": [
+    0.012000000104308128,
+    -0.004000000189989805,
+    -0.15000000596046448
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "friction": 0.6,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "right_instep",
+   "link": "right_ankle_roll_link",
+   "type": "capsule along local z",
+   "radius_m": 0.02800000086426735,
+   "cylinder_length_m": 0.10999999940395355,
+   "position_m": [
+    0.05000000074505806,
+    0.0,
+    0.004000000189989805
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.7071067690849304,
+    0.0,
+    0.7071067690849304
+   ],
+   "friction": 0.6,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "right_thigh",
+   "link": "right_hip_yaw_link",
+   "type": "capsule along local z",
+   "radius_m": 0.05000000074505806,
+   "cylinder_length_m": 0.11999999731779099,
+   "position_m": [
+    -0.029999999329447746,
+    0.0,
+    -0.10000000149011612
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "friction": 0.6,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "head",
+   "link": "torso_link",
+   "type": "sphere",
+   "radius_m": 0.09000000357627869,
+   "position_m": [
+    0.0,
+    0.0,
+    0.4099999964237213
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "friction": 0.6,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "pelvis_box",
+   "link": "pelvis",
+   "type": "box",
+   "size_m": [
+    0.10999999940395355,
+    0.12999999523162842,
+    0.15000000596046448
+   ],
+   "position_m": [
+    0.0,
+    0.0,
+    -0.07000000029802322
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "friction": 0.6,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  },
+  {
+   "name": "bag_collider",
+   "link": "heavy_bag",
+   "type": "capsule along local z",
+   "radius_m": 0.1703324317932129,
+   "cylinder_length_m": 0.7711834907531738,
+   "position_m": [
+    0.0,
+    0.0,
+    -1.1764339208602905
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "friction": 0.6,
+   "contact_stiffness": 20000.0,
+   "contact_damping": 400.0
+  },
+  {
+   "name": "ground_plane",
+   "link": null,
+   "type": "infinite plane z=0",
+   "position_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "friction": 0.8,
+   "contact_stiffness": 2500.0,
+   "contact_damping": 100.0
+  }
+ ]
+}

@@ -1,0 +1,1318 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "physicsScene"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+
+    def Xform "g1"
+    {
+        def Xform "pelvis" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsArticulationRootAPI"]
+        )
+        {
+            custom bool newton:selfCollisionEnabled = 0
+            point3f physics:centerOfMass = (0, 0, -0.07604997)
+            float3 physics:diagonalInertia = (0.0059504015, 0.0069937105, 0.007924312)
+            float physics:mass = 2.8600008
+            quatf physics:principalAxes = (0, 0.7068201, 0, 0.70739335)
+            custom bool physxArticulation:enabledSelfCollisions = 0
+            quatf xformOp:orient = (0.95371693, 0, 0, -0.3007058)
+            double3 xformOp:translate = (-0.019999999552965164, 0.019999999552965164, 0.699999988079071)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Scope "colliders"
+            {
+                def Cube "pelvis_box" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/PhysicsMaterials/robot>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double size = 1
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (0.11, 0.13, 0.15)
+                    double3 xformOp:translate = (0, 0, -0.07000000029802322)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+            }
+        }
+
+        def Xform "left_hip_pitch_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.001962, 0.049392, -0.000941)
+            float3 physics:diagonalInertia = (0.0008694706, 0.00095547887, 0.0013878526)
+            float physics:mass = 1.299
+            quatf physics:principalAxes = (0.3085127, 0.64610577, 0.2864969, 0.6366214)
+            quatf xformOp:orient = (0.8829791, -0.11364939, -0.36044982, -0.27840224)
+            double3 xformOp:translate = (0.01696700230240822, 0.0727943480014801, 0.5972999930381775)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "left_hip_roll_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.024757, -0.001036, -0.086323)
+            float3 physics:diagonalInertia = (0.0014289927, 0.00230425, 0.0024410593)
+            float physics:mass = 1.446
+            quatf physics:principalAxes = (-0.006788581, 0.8398162, 0.016583947, 0.542575)
+            quatf xformOp:orient = (0.8902004, -0.010562662, -0.39028317, -0.23475714)
+            double3 xformOp:translate = (0.04696505516767502, 0.11563601344823837, 0.5972999930381775)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "left_hip_yaw_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.053554, -0.011477, -0.14067)
+            float3 physics:diagonalInertia = (0.002145009, 0.010786846, 0.01144755)
+            float physics:mass = 2.052
+            quatf physics:principalAxes = (0.3964821, 0.31324092, 0.6211296, -0.59906614)
+            quatf xformOp:orient = (0.9133548, -0.061840538, -0.38549742, -0.11554499)
+            double3 xformOp:translate = (0.14356818795204163, 0.08142682909965515, 0.5245925188064575)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Scope "colliders"
+            {
+                def Capsule "left_thigh" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.11999999731779099
+                    rel material:binding:physics = </World/PhysicsMaterials/robot>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double radius = 0.05000000074505806
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:translate = (-0.029999999329447746, 0, -0.10000000149011612)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+            }
+        }
+
+        def Xform "left_knee_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.005505, 0.006534, -0.116629)
+            float3 physics:diagonalInertia = (0.0019252422, 0.012438215, 0.012741793)
+            float physics:mass = 2.252
+            quatf physics:principalAxes = (0.540092, -0.43326324, 0.59019446, 0.41503504)
+            quatf xformOp:orient = (0.98553175, 0.0021753318, 0.107482105, -0.13103497)
+            double3 xformOp:translate = (0.21245552599430084, 0.056736692786216736, 0.34518712759017944)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Scope "colliders"
+            {
+                def Capsule "left_shin" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.20000000298023224
+                    rel material:binding:physics = </World/PhysicsMaterials/robot>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double radius = 0.04500000178813934
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:translate = (0.012000000104308128, 0.004000000189989805, -0.15000000596046448)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+            }
+        }
+
+        def Xform "left_ankle_pitch_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.007269, 0, 0.011137)
+            float3 physics:diagonalInertia = (0.0000069194966, 0.000014080501, 0.000018899997)
+            float physics:mass = 0.074
+            quatf physics:principalAxes = (0.16534159, -0.16534159, 0.6875043, 0.6875043)
+            quatf xformOp:orient = (0.9913742, -0.011838745, 0.0015586454, -0.13051721)
+            double3 xformOp:translate = (0.15010830760002136, 0.07040457427501678, 0.05195578932762146)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "left_ankle_roll_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.024762, 0.00002, -0.012526)
+            float3 physics:diagonalInertia = (0.00014925527, 0.0010657, 0.0011039448)
+            float physics:mass = 0.391
+            quatf physics:principalAxes = (0.0011968691, 0.9992194, 0.00010603589, -0.039485823)
+            quatf xformOp:orient = (0.9914449, -3.0957125e-7, 8.1896346e-8, -0.13052653)
+            double3 xformOp:translate = (0.14999978244304657, 0.0699995756149292, 0.034402795135974884)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Scope "colliders"
+            {
+                def Cube "left_sole" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/PhysicsMaterials/ground_and_soles>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double size = 1
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (0.20310922, 0.06546924, 0.01850788)
+                    double3 xformOp:translate = (0.035917047411203384, 2.220446049250313e-16, -0.025170065462589264)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Capsule "left_instep" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.10999999940395355
+                    rel material:binding:physics = </World/PhysicsMaterials/robot>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double radius = 0.02800000086426735
+                    quatf xformOp:orient = (0.70710677, 0, 0.70710677, 0)
+                    double3 xformOp:translate = (0.05000000074505806, 0, 0.004000000189989805)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+            }
+        }
+
+        def Xform "right_hip_pitch_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.001962, -0.049392, -0.000941)
+            float3 physics:diagonalInertia = (0.0008694706, 0.00095547887, 0.0013878526)
+            float physics:mass = 1.299
+            quatf physics:principalAxes = (0.6366214, 0.2864969, 0.64610577, 0.30851266)
+            quatf xformOp:orient = (0.9174106, -0.08217983, -0.2606411, -0.28925845)
+            double3 xformOp:translate = (-0.05696700140833855, -0.032794348895549774, 0.5972999930381775)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "right_hip_roll_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.024757, 0.001036, -0.086323)
+            float3 physics:diagonalInertia = (0.0014289927, 0.00230425, 0.0024410593)
+            float physics:mass = 1.446
+            quatf physics:principalAxes = (0.006788581, 0.8398162, -0.016583947, 0.542575)
+            quatf xformOp:orient = (0.9010388, -0.1911146, -0.22424477, -0.3183057)
+            double3 xformOp:translate = (-0.08696504682302475, -0.07563599944114685, 0.5972999930381775)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "right_hip_yaw_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.053554, 0.011477, -0.14067)
+            float3 physics:diagonalInertia = (0.002145009, 0.010786846, 0.01144755)
+            float physics:mass = 2.052
+            quatf physics:principalAxes = (-0.31324092, -0.3964821, -0.59906614, 0.6211296)
+            quatf xformOp:orient = (0.8730763, -0.1728018, -0.23864211, -0.3884936)
+            double3 xformOp:translate = (-0.03741487115621567, -0.1448054164648056, 0.5048382878303528)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Scope "colliders"
+            {
+                def Capsule "right_thigh" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.11999999731779099
+                    rel material:binding:physics = </World/PhysicsMaterials/robot>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double radius = 0.05000000074505806
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:translate = (-0.029999999329447746, 0, -0.10000000149011612)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+            }
+        }
+
+        def Xform "right_knee_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.005505, -0.006534, -0.116629)
+            float3 physics:diagonalInertia = (0.0019252422, 0.012438215, 0.012741793)
+            float physics:mass = 2.252
+            quatf physics:principalAxes = (0.540092, 0.43326324, 0.59019446, -0.41503504)
+            quatf xformOp:orient = (0.87239796, 0.050031614, 0.24110998, -0.42223758)
+            double3 xformOp:translate = (-0.0317821204662323, -0.18338197469711304, 0.3150450587272644)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Scope "colliders"
+            {
+                def Capsule "right_shin" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.20000000298023224
+                    rel material:binding:physics = </World/PhysicsMaterials/robot>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double radius = 0.04500000178813934
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:translate = (0.012000000104308128, -0.004000000189989805, -0.15000000596046448)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+            }
+        }
+
+        def Xform "right_ankle_pitch_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.007269, 0, 0.011137)
+            float3 physics:diagonalInertia = (0.0000069194966, 0.000014080501, 0.000018899997)
+            float physics:mass = 0.074
+            quatf physics:principalAxes = (0.16534159, -0.16534159, 0.6875043, 0.6875043)
+            quatf xformOp:orient = (0.9047685, -0.05279891, 0.024620583, -0.4219005)
+            double3 xformOp:translate = (-0.14843544363975525, -0.09868727624416351, 0.05183914303779602)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "right_ankle_roll_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.024762, -0.00002, -0.012526)
+            float3 physics:diagonalInertia = (0.00014925527, 0.0010657, 0.0011039448)
+            float physics:mass = 0.391
+            quatf physics:principalAxes = (0.9992194, 0.0011968691, 0.039485823, -0.00010603589)
+            quatf xformOp:orient = (0.9063078, 1.7140529e-8, 3.8970818e-8, -0.4226183)
+            double3 xformOp:translate = (-0.1499999314546585, -0.10000003129243851, 0.034400321543216705)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Scope "colliders"
+            {
+                def Cube "right_sole" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/PhysicsMaterials/ground_and_soles>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double size = 1
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (0.20310922, 0.06546924, 0.01850788)
+                    double3 xformOp:translate = (0.035917047411203384, 2.220446049250313e-16, -0.025170065462589264)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Capsule "right_instep" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.10999999940395355
+                    rel material:binding:physics = </World/PhysicsMaterials/robot>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double radius = 0.02800000086426735
+                    quatf xformOp:orient = (0.70710677, 0, 0.70710677, 0)
+                    double3 xformOp:translate = (0.05000000074505806, 0, 0.004000000189989805)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+            }
+        }
+
+        def Xform "torso_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.0018779035, 0.0022945686, 0.20874745)
+            float3 physics:diagonalInertia = (0.03504942, 0.11176318, 0.12848994)
+            float physics:mass = 7.5203643
+            quatf physics:principalAxes = (0.7115784, 0.0062774275, 0.702574, 0.0025526658)
+            quatf xformOp:orient = (0.97356766, 0, 0, -0.22839871)
+            double3 xformOp:translate = (-0.019999999552965164, 0.019999999552965164, 0.699999988079071)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Scope "colliders"
+            {
+                def Cube "chest" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/PhysicsMaterials/ground_and_soles>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double size = 1
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (0.12, 0.22021765, 0.28975788)
+                    double3 xformOp:translate = (-0.0062025305815041065, 0, 0.16476322710514069)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Sphere "head" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/PhysicsMaterials/robot>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double radius = 0.09000000357627869
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:translate = (0, 0, 0.4099999964237213)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+            }
+        }
+
+        def Xform "left_shoulder_pitch_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.001431, 0.048811, 0.001304)
+            float3 physics:diagonalInertia = (0.0004109987, 0.0004401807, 0.00046642075)
+            float physics:mass = 0.713
+            quatf physics:principalAxes = (0.68374443, 0.3790321, 0.42841774, 0.45308548)
+            quatf xformOp:orient = (0.88545346, 0.043235358, -0.3826986, -0.2600859)
+            double3 xformOp:translate = (0.02399425208568573, 0.11422544717788696, 0.9592799544334412)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "left_shoulder_roll_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.003415, 0.006955, -0.064598)
+            float3 physics:diagonalInertia = (0.00037285665, 0.00061602885, 0.00068351417)
+            float physics:mass = 0.642
+            quatf physics:principalAxes = (0.5075737, -0.5038712, -0.49267364, -0.49573722)
+            quatf xformOp:orient = (0.88639724, -0.01403751, -0.36510336, -0.28425768)
+            double3 xformOp:translate = (0.04622403159737587, 0.15899600088596344, 0.9736129641532898)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "left_shoulder_yaw_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.000375, -0.00444, -0.072374)
+            float3 physics:diagonalInertia = (0.0003790655, 0.00096466095, 0.0009778735)
+            float physics:mass = 0.713
+            quatf physics:principalAxes = (0.6460751, 0.27486178, -0.6321382, 0.3277792)
+            quatf xformOp:orient = (0.88639724, -0.01403751, -0.36510336, -0.28425768)
+            double3 xformOp:translate = (0.11338254809379578, 0.1419856697320938, 0.896787703037262)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "left_elbow_pitch_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.064497, 0.002873, 0)
+            float3 physics:diagonalInertia = (0.0002537101, 0.00047120007, 0.00049549)
+            float physics:mass = 0.601
+            quatf physics:principalAxes = (0.695485, -0.69525546, 0.12828723, -0.1283077)
+            quatf xformOp:orient = (0.8565483, -0.035297394, -0.4304945, -0.28240678)
+            double3 xformOp:translate = (0.1690121591091156, 0.12369480729103088, 0.8344610333442688)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "left_elbow_roll_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.14715238, -0.008724911, 0.00020331872)
+            float3 physics:diagonalInertia = (0.00057305564, 0.0029022722, 0.002909941)
+            float physics:mass = 0.74628055
+            quatf physics:principalAxes = (0.6380871, -0.7684278, 0.035598222, -0.033112787)
+            quatf xformOp:orient = (0.8565483, -0.035297394, -0.4304945, -0.28240678)
+            double3 xformOp:translate = (0.21599633991718292, 0.0783548653125763, 0.9102025628089905)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Scope "colliders"
+            {
+                def Sphere "left_fist" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/PhysicsMaterials/robot>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double radius = 0.04500000178813934
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:translate = (0.19499999284744263, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Capsule "left_forearm" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.1599999964237213
+                    rel material:binding:physics = </World/PhysicsMaterials/robot>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double radius = 0.03200000151991844
+                    quatf xformOp:orient = (0.70710677, 0, 0.70710677, 0)
+                    double3 xformOp:translate = (0.04500000178813934, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+            }
+        }
+
+        def Xform "right_shoulder_pitch_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.001431, -0.048811, 0.001304)
+            float3 physics:diagonalInertia = (0.0004109987, 0.0004401807, 0.00046642075)
+            float physics:mass = 0.713
+            quatf physics:principalAxes = (0.45308554, 0.4284178, 0.37903216, 0.6837445)
+            quatf xformOp:orient = (0.9237734, -0.20062017, -0.27772078, -0.1710717)
+            double3 xformOp:translate = (-0.06847259402275085, -0.07200182974338531, 0.9592799544334412)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "right_shoulder_roll_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.003415, -0.006955, -0.064598)
+            float3 physics:diagonalInertia = (0.00037285665, 0.00061602885, 0.00068351417)
+            float physics:mass = 0.642
+            quatf physics:principalAxes = (-0.49573728, -0.4926737, -0.50387126, 0.5075738)
+            quatf xformOp:orient = (0.93480116, -0.14054407, -0.28818887, -0.15277937)
+            double3 xformOp:translate = (-0.0907023698091507, -0.11677239090204239, 0.9736129641532898)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "right_shoulder_yaw_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.000375, 0.00444, -0.072374)
+            float3 physics:diagonalInertia = (0.0003790655, 0.00096466095, 0.0009778735)
+            float physics:mass = 0.713
+            quatf physics:principalAxes = (0.6460751, -0.27486178, -0.6321382, -0.3277792)
+            quatf xformOp:orient = (0.93480116, -0.14054407, -0.28818887, -0.15277937)
+            double3 xformOp:translate = (-0.04460568353533745, -0.1579570174217224, 0.8906631469726562)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "right_elbow_pitch_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.064497, -0.002873, 0)
+            float3 physics:diagonalInertia = (0.0002537101, 0.00047120007, 0.00049549)
+            float physics:mass = 0.601
+            quatf physics:principalAxes = (0.69525546, -0.695485, -0.12830769, 0.12828724)
+            quatf xformOp:orient = (0.9013602, -0.15509443, -0.38007352, -0.13798513)
+            double3 xformOp:translate = (-0.002903115004301071, -0.18967925012111664, 0.8230730295181274)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "right_elbow_roll_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.14715238, 0.008724911, 0.00020331872)
+            float3 physics:diagonalInertia = (0.00057305564, 0.0029022722, 0.002909941)
+            float physics:mass = 0.74628055
+            quatf physics:principalAxes = (0.7684277, -0.63808715, -0.033112783, 0.035598222)
+            quatf xformOp:orient = (0.9013602, -0.15509443, -0.38007352, -0.13798513)
+            double3 xformOp:translate = (0.06439778208732605, -0.20276466012001038, 0.895869791507721)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Scope "colliders"
+            {
+                def Sphere "right_fist" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/PhysicsMaterials/robot>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double radius = 0.04500000178813934
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:translate = (0.19499999284744263, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Capsule "right_forearm" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    double height = 0.1599999964237213
+                    rel material:binding:physics = </World/PhysicsMaterials/robot>
+                    color3f[] primvars:displayColor = [(0.8, 0.8, 0.82)]
+                    double radius = 0.03200000151991844
+                    quatf xformOp:orient = (0.70710677, 0, 0.70710677, 0)
+                    double3 xformOp:translate = (0.04500000178813934, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+            }
+        }
+    }
+
+    def Xform "heavy_bag" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, -1.1764339)
+        float3 physics:diagonalInertia = (0.4351971, 3.3081155, 3.3081155)
+        float physics:mass = 30
+        quatf physics:principalAxes = (0.7071068, 0, -0.7071068, 0)
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0.75, 0, 1.9823582172393799)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Scope "colliders"
+        {
+            def Capsule "bag_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.7711834907531738
+                rel material:binding:physics = </World/PhysicsMaterials/bag>
+                color3f[] primvars:displayColor = [(0.55, 0.06, 0.05)]
+                double radius = 0.1703324317932129
+                quatf xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:translate = (0, 0, -1.1764339208602905)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+        }
+    }
+
+    def Scope "joints"
+    {
+        def PhysicsRevoluteJoint "left_hip_pitch_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.10471976
+            float drive:angular:physics:maxForce = 88
+            float drive:angular:physics:stiffness = 5.2359877
+            float drive:angular:physics:targetPosition = -24.412302
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0102
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/g1/pelvis>
+            rel physics:body1 = </World/g1/left_hip_pitch_link>
+            point3f physics:localPos0 = (0, 0.06445, -0.1027)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.98480743, 0, -0.17365023, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -134.64507
+            float physics:upperLimit = 174.75212
+            custom float physxJoint:armature = 0.0102
+            custom float physxJoint:maxJointVelocity = 1833.465
+            custom float state:angular:physics:position = -24.412302
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "left_hip_roll_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.10471976
+            float drive:angular:physics:maxForce = 88
+            float drive:angular:physics:stiffness = 5.2359877
+            float drive:angular:physics:targetPosition = 13.308959
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0251
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "X"
+            rel physics:body0 = </World/g1/left_hip_pitch_link>
+            rel physics:body1 = </World/g1/left_hip_roll_link>
+            point3f physics:localPos0 = (0, 0.0523, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -14.8969
+            float physics:upperLimit = 144.95831
+            custom float physxJoint:armature = 0.0251
+            custom float physxJoint:maxJointVelocity = 1833.465
+            custom float state:angular:physics:position = 13.308959
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "left_hip_yaw_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.06981317
+            float drive:angular:physics:maxForce = 88
+            float drive:angular:physics:stiffness = 3.4906585
+            float drive:angular:physics:targetPosition = 15.126638
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0102
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </World/g1/left_hip_roll_link>
+            rel physics:body1 = </World/g1/left_hip_yaw_link>
+            point3f physics:localPos0 = (0.01966, -0.0012139, -0.1241)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -157.56339
+            float physics:upperLimit = 157.56339
+            custom float physxJoint:armature = 0.0102
+            custom float physxJoint:maxJointVelocity = 1833.465
+            custom float state:angular:physics:position = 15.126638
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "left_knee_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.12217305
+            float drive:angular:physics:maxForce = 139
+            float drive:angular:physics:stiffness = 6.981317
+            float drive:angular:physics:targetPosition = 29.01629
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0251
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/g1/left_hip_yaw_link>
+            rel physics:body1 = </World/g1/left_knee_link>
+            point3f physics:localPos0 = (-0.078292, -0.0017335, -0.177225)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.9677137, 0, 0.25205186, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -19.187782
+            float physics:upperLimit = 145.81201
+            custom float physxJoint:armature = 0.0251
+            custom float physxJoint:maxJointVelocity = 1145.9158
+            custom float state:angular:physics:position = 29.01629
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "left_ankle_pitch_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.06981317
+            float drive:angular:physics:maxForce = 40
+            float drive:angular:physics:stiffness = 3.4906585
+            float drive:angular:physics:targetPosition = -3.070307
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0072
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/g1/left_knee_link>
+            rel physics:body1 = </World/g1/left_ankle_pitch_link>
+            point3f physics:localPos0 = (0, 0.0040687, -0.30007)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.9967805, 0, -0.08017884, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -38.96113
+            float physics:upperLimit = 41.825916
+            custom float physxJoint:armature = 0.0072
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = -3.070307
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "left_ankle_roll_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.06981317
+            float drive:angular:physics:maxForce = 40
+            float drive:angular:physics:stiffness = 3.4906585
+            float drive:angular:physics:targetPosition = 1.3683232
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0072
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "X"
+            rel physics:body0 = </World/g1/left_ankle_pitch_link>
+            rel physics:body1 = </World/g1/left_ankle_roll_link>
+            point3f physics:localPos0 = (0, 0, -0.017558)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -15.000032
+            float physics:upperLimit = 15.000032
+            custom float physxJoint:armature = 0.0072
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = 1.3683232
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_hip_pitch_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.10471976
+            float drive:angular:physics:maxForce = 88
+            float drive:angular:physics:stiffness = 5.2359877
+            float drive:angular:physics:targetPosition = -11.720007
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0102
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/g1/pelvis>
+            rel physics:body1 = </World/g1/right_hip_pitch_link>
+            point3f physics:localPos0 = (0, -0.06445, -0.1027)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.98480743, 0, -0.17365023, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -134.64507
+            float physics:upperLimit = 174.75212
+            custom float physxJoint:armature = 0.0102
+            custom float physxJoint:maxJointVelocity = 1833.465
+            custom float state:angular:physics:position = -11.720007
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_hip_roll_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.10471976
+            float drive:angular:physics:maxForce = 88
+            float drive:angular:physics:stiffness = 5.2359877
+            float drive:angular:physics:targetPosition = -13.712896
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0251
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "X"
+            rel physics:body0 = </World/g1/right_hip_pitch_link>
+            rel physics:body1 = </World/g1/right_hip_roll_link>
+            point3f physics:localPos0 = (0, -0.0523, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -144.95831
+            float physics:upperLimit = 14.8969
+            custom float physxJoint:armature = 0.0251
+            custom float physxJoint:maxJointVelocity = 1833.465
+            custom float state:angular:physics:position = -13.712896
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_hip_yaw_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.06981317
+            float drive:angular:physics:maxForce = 88
+            float drive:angular:physics:stiffness = 3.4906585
+            float drive:angular:physics:targetPosition = -9.062261
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0102
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </World/g1/right_hip_roll_link>
+            rel physics:body1 = </World/g1/right_hip_yaw_link>
+            point3f physics:localPos0 = (0.01966, 0.0012139, -0.1241)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -157.56339
+            float physics:upperLimit = 157.56339
+            custom float physxJoint:armature = 0.0102
+            custom float physxJoint:maxJointVelocity = 1833.465
+            custom float state:angular:physics:position = -9.062261
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_knee_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.12217305
+            float drive:angular:physics:maxForce = 139
+            float drive:angular:physics:stiffness = 6.981317
+            float drive:angular:physics:targetPosition = 32.276146
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0251
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/g1/right_hip_yaw_link>
+            rel physics:body1 = </World/g1/right_knee_link>
+            point3f physics:localPos0 = (-0.078292, 0.0017335, -0.177225)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.9677137, 0, 0.25205186, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -19.187782
+            float physics:upperLimit = 145.81201
+            custom float physxJoint:armature = 0.0251
+            custom float physxJoint:maxJointVelocity = 1145.9158
+            custom float state:angular:physics:position = 32.276146
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_ankle_pitch_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.06981317
+            float drive:angular:physics:maxForce = 40
+            float drive:angular:physics:stiffness = 3.4906585
+            float drive:angular:physics:targetPosition = -18.58387
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0072
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/g1/right_knee_link>
+            rel physics:body1 = </World/g1/right_ankle_pitch_link>
+            point3f physics:localPos0 = (0, -0.0040687, -0.30007)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.9967805, 0, -0.08017884, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -38.96113
+            float physics:upperLimit = 41.825916
+            custom float physxJoint:armature = 0.0072
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = -18.58387
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_ankle_roll_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.06981317
+            float drive:angular:physics:maxForce = 40
+            float drive:angular:physics:stiffness = 3.4906585
+            float drive:angular:physics:targetPosition = 6.6795616
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0072
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "X"
+            rel physics:body0 = </World/g1/right_ankle_pitch_link>
+            rel physics:body1 = </World/g1/right_ankle_roll_link>
+            point3f physics:localPos0 = (0, 0, -0.017558)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -15.000032
+            float physics:upperLimit = 15.000032
+            custom float physxJoint:armature = 0.0072
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = 6.6795616
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "torso_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.06981317
+            float drive:angular:physics:maxForce = 88
+            float drive:angular:physics:stiffness = 2.6179938
+            float drive:angular:physics:targetPosition = 8.594367
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0102
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </World/g1/pelvis>
+            rel physics:body1 = </World/g1/torso_link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -150.00035
+            float physics:upperLimit = 150.00035
+            custom float physxJoint:armature = 0.0102
+            custom float physxJoint:maxJointVelocity = 1833.465
+            custom float state:angular:physics:position = 8.594367
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "left_shoulder_pitch_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02617994
+            float drive:angular:physics:maxForce = 21
+            float drive:angular:physics:stiffness = 0.6981317
+            float drive:angular:physics:targetPosition = -42.971836
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0036
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/g1/torso_link>
+            rel physics:body1 = </World/g1/left_shoulder_pitch_link>
+            point3f physics:localPos0 = (-0.0025, 0.10396, 0.25928)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.9902683, 0.1391718, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -170.00229
+            float physics:upperLimit = 159.99846
+            custom float physxJoint:armature = 0.0036
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = -42.971836
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "left_shoulder_roll_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02617994
+            float drive:angular:physics:maxForce = 21
+            float drive:angular:physics:stiffness = 0.6981317
+            float drive:angular:physics:targetPosition = 8.594367
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0036
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "X"
+            rel physics:body0 = </World/g1/left_shoulder_pitch_link>
+            rel physics:body1 = </World/g1/left_shoulder_roll_link>
+            point3f physics:localPos0 = (0, 0.052, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.9902683, -0.1391718, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90.997154
+            float physics:upperLimit = 129.00143
+            custom float physxJoint:armature = 0.0036
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = 8.594367
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "left_shoulder_yaw_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02617994
+            float drive:angular:physics:maxForce = 21
+            float drive:angular:physics:stiffness = 0.6981317
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0036
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </World/g1/left_shoulder_roll_link>
+            rel physics:body1 = </World/g1/left_shoulder_yaw_link>
+            point3f physics:localPos0 = (-0.00354, 0.0062424, -0.1032)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -150.00035
+            float physics:upperLimit = 150.00035
+            custom float physxJoint:armature = 0.0036
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = 0
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "left_elbow_pitch_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02617994
+            float drive:angular:physics:maxForce = 21
+            float drive:angular:physics:stiffness = 0.6981317
+            float drive:angular:physics:targetPosition = -8.594367
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0036
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/g1/left_shoulder_yaw_link>
+            rel physics:body1 = </World/g1/left_elbow_pitch_link>
+            point3f physics:localPos0 = (0, 0.00189, -0.0855)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -12.994681
+            float physics:upperLimit = 195.99739
+            custom float physxJoint:armature = 0.0036
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = -8.594367
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "left_elbow_roll_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02617994
+            float drive:angular:physics:maxForce = 21
+            float drive:angular:physics:stiffness = 0.6981317
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0036
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "X"
+            rel physics:body0 = </World/g1/left_elbow_pitch_link>
+            rel physics:body1 = </World/g1/left_elbow_roll_link>
+            point3f physics:localPos0 = (0.1, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -119.99454
+            float physics:upperLimit = 119.99454
+            custom float physxJoint:armature = 0.0036
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = 0
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_shoulder_pitch_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02617994
+            float drive:angular:physics:maxForce = 21
+            float drive:angular:physics:stiffness = 0.6981317
+            float drive:angular:physics:targetPosition = -37.242256
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0036
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/g1/torso_link>
+            rel physics:body1 = </World/g1/right_shoulder_pitch_link>
+            point3f physics:localPos0 = (-0.0025, -0.10396, 0.25928)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.9902683, -0.1391718, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -170.00229
+            float physics:upperLimit = 159.99846
+            custom float physxJoint:armature = 0.0036
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = -37.242256
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_shoulder_roll_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02617994
+            float drive:angular:physics:maxForce = 21
+            float drive:angular:physics:stiffness = 0.6981317
+            float drive:angular:physics:targetPosition = -8.594367
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0036
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "X"
+            rel physics:body0 = </World/g1/right_shoulder_pitch_link>
+            rel physics:body1 = </World/g1/right_shoulder_roll_link>
+            point3f physics:localPos0 = (0, -0.052, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.9902683, 0.1391718, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -129.00143
+            float physics:upperLimit = 90.997154
+            custom float physxJoint:armature = 0.0036
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = -8.594367
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_shoulder_yaw_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02617994
+            float drive:angular:physics:maxForce = 21
+            float drive:angular:physics:stiffness = 0.6981317
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0036
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </World/g1/right_shoulder_roll_link>
+            rel physics:body1 = </World/g1/right_shoulder_yaw_link>
+            point3f physics:localPos0 = (-0.00354, -0.0062424, -0.1032)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -150.00035
+            float physics:upperLimit = 150.00035
+            custom float physxJoint:armature = 0.0036
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = 0
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_elbow_pitch_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02617994
+            float drive:angular:physics:maxForce = 21
+            float drive:angular:physics:stiffness = 0.6981317
+            float drive:angular:physics:targetPosition = -11.459156
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0036
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/g1/right_shoulder_yaw_link>
+            rel physics:body1 = </World/g1/right_elbow_pitch_link>
+            point3f physics:localPos0 = (0, -0.00189, -0.0855)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -12.994681
+            float physics:upperLimit = 195.99739
+            custom float physxJoint:armature = 0.0036
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = -11.459156
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_elbow_roll_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02617994
+            float drive:angular:physics:maxForce = 21
+            float drive:angular:physics:stiffness = 0.6981317
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.0036
+            custom float newton:limitDamping = 3.4906585
+            custom float newton:limitStiffness = 349.06586
+            uniform token physics:axis = "X"
+            rel physics:body0 = </World/g1/right_elbow_pitch_link>
+            rel physics:body1 = </World/g1/right_elbow_roll_link>
+            point3f physics:localPos0 = (0.1, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -119.99454
+            float physics:upperLimit = 119.99454
+            custom float physxJoint:armature = 0.0036
+            custom float physxJoint:maxJointVelocity = 3036.6763
+            custom float state:angular:physics:position = 0
+            custom float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsSphericalJoint "bag_pivot"
+        {
+            custom float newton:armature = 0
+            custom float newton:damping = 0.2617994
+            uniform token physics:axis = "Z"
+            rel physics:body1 = </World/heavy_bag>
+            point3f physics:localPos0 = (0.75, 0, 1.9823582)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+
+    def "CollisionGroups"
+    {
+        def PhysicsCollisionGroup "robot"
+        {
+            prepend rel collection:colliders:includes = [
+                </World/g1/left_ankle_roll_link/colliders/left_sole>,
+                </World/g1/right_ankle_roll_link/colliders/right_sole>,
+                </World/g1/torso_link/colliders/chest>,
+                </World/g1/left_elbow_roll_link/colliders/left_fist>,
+                </World/g1/left_elbow_roll_link/colliders/left_forearm>,
+                </World/g1/left_knee_link/colliders/left_shin>,
+                </World/g1/left_ankle_roll_link/colliders/left_instep>,
+                </World/g1/left_hip_yaw_link/colliders/left_thigh>,
+                </World/g1/right_elbow_roll_link/colliders/right_fist>,
+                </World/g1/right_elbow_roll_link/colliders/right_forearm>,
+                </World/g1/right_knee_link/colliders/right_shin>,
+                </World/g1/right_ankle_roll_link/colliders/right_instep>,
+                </World/g1/right_hip_yaw_link/colliders/right_thigh>,
+                </World/g1/torso_link/colliders/head>,
+                </World/g1/pelvis/colliders/pelvis_box>,
+            ]
+            rel physics:filteredGroups = </World/CollisionGroups/robot>
+        }
+
+        def PhysicsCollisionGroup "bag"
+        {
+            prepend rel collection:colliders:includes = </World/heavy_bag/colliders/bag_collider>
+        }
+
+        def PhysicsCollisionGroup "ground"
+        {
+            prepend rel collection:colliders:includes = </World/ground_plane>
+        }
+    }
+
+    def "PhysicsMaterials"
+    {
+        def Material "ground_and_soles" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            custom float newton:contactDamping = 100
+            custom float newton:contactStiffness = 2500
+            float physics:dynamicFriction = 0.8
+            float physics:restitution = 0
+            float physics:staticFriction = 0.8
+            custom token physxMaterial:frictionCombineMode = "max"
+        }
+
+        def Material "robot" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            custom float newton:contactDamping = 100
+            custom float newton:contactStiffness = 2500
+            float physics:dynamicFriction = 0.6
+            float physics:restitution = 0
+            float physics:staticFriction = 0.6
+            custom token physxMaterial:frictionCombineMode = "max"
+        }
+
+        def Material "bag" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            custom float newton:contactDamping = 400
+            custom float newton:contactStiffness = 20000
+            float physics:dynamicFriction = 0.6
+            float physics:restitution = 0
+            float physics:staticFriction = 0.6
+            custom token physxMaterial:frictionCombineMode = "max"
+        }
+    }
+
+    def Plane "ground_plane" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        uniform token axis = "Z"
+        double length = 20
+        rel material:binding:physics = </World/PhysicsMaterials/ground_and_soles>
+        color3f[] primvars:displayColor = [(0.3, 0.3, 0.32)]
+        double width = 20
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+}
+
